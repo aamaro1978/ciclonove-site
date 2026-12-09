@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa 2027 Personalizado · Ciclo Nove</title>
+<link rel="canonical" href="https://ciclonove.com.br/mapa-oferta/">
+<meta property="og:url" content="https://ciclonove.com.br/mapa-oferta/">
+<meta property="og:image" content="https://ciclonove.com.br/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa do guia Previsões 2027, Ciclo Nove">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1b3a">
+<link rel="icon" href="/assets/favicon.svg">
+
+<script>
+/* =====================================================================
+   ÚNICO LUGAR PARA PREENCHER (/mapa-oferta/, R$ 97, pós-compra)
+   - emailSuporte: e-mail de suporte
+   - kiwifyColado: true = botões de 1 clique da Kiwify colados (09/12/2026, id lLRsJ6a,
+     produto "Mapa 2027 Personalizado (PDF)", oferta "Mapa R$ 97 (upsell)").
+     false = prévia, botões desligados (a prévia local usa false e não carrega a Kiwify).
+   O id da Kiwify só pode existir UMA vez na página: os botões de verdade ficam no topo
+   (KIWIFY: botões 1/2); os do fim (2/2) só repassam o clique para eles.
+   Sem formulário, sem pixel, sem rastreador. Único script de fora: o da Kiwify.
+   ===================================================================== */
+window.CICLO_NOVE_OFERTA = {
+  emailSuporte: "contato@ciclonove.com.br",  // ativo desde 09/12/2026: Cloudflare Email Routing → singullarco@gmail.com (teste de chegada confirmado pelo dono)
+  kiwifyColado: true
+};
+</script>
+
+<style>
+@font-face{font-family:"CN Serif";src:url(/assets/DMSerifDisplay-Regular.sub.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CN Sans";src:url(/assets/Lato-Regular.sub.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CN Sans";src:url(/assets/Lato-Bold.sub.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--tinta:#1f1b3a;--tinta2:#4a4566;--papel:#fbf7ef;--papel2:#f3eee4;--ouro:#8a5717;--ouro-claro:#e8c48a;--lilas:#ece7f6;--linha:#ddd3c2;
+  --serif:"CN Serif",Georgia,serif;--sans:"CN Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 18px/1.6 var(--sans)}
+.estreito{width:min(720px,100% - 40px);margin-inline:auto}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0 0 .5em}
+h2{font-size:clamp(1.8rem,4vw,2.3rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:3px;border-radius:6px}
+.marca{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem;color:var(--papel);text-decoration:none}
+.marca svg{width:26px;height:26px}
+.topo{background:var(--tinta);color:var(--papel);position:relative;overflow:hidden;text-align:center}
+.barra{padding:22px 0;text-align:left}
+.olho{display:inline-block;font:700 1rem/1.4 var(--sans);color:var(--ouro-claro);margin:10px 0 18px;padding:6px 14px;border:1px solid #3a3466;border-radius:999px}
+.topo h1{font-size:clamp(2.3rem,6vw,3.8rem);color:var(--papel)}
+.produto{font-size:1.15rem;color:#e9e5f5;margin:0 0 10px}
+.preco{font-size:1.15rem;color:#e9e5f5;margin:0 0 6px}
+.preco s{color:#b9b3d6}
+.nw{white-space:nowrap}
+@media (max-width:420px){.topo .preco strong{font-size:2.5rem;vertical-align:-5px}}
+.preco strong{font-family:var(--serif);font-weight:400;font-size:3.2rem;color:var(--ouro-claro);vertical-align:-8px;margin:0 4px}
+.so-aqui{font-size:1rem;color:#cfc9e6;margin:6px auto 26px;max-width:38ch}
+.escolha{display:grid;gap:14px;max-width:460px;margin:0 auto}
+/* Botões: os nossos na prévia; os da Kiwify, depois de colados, herdam este visual */
+.slot-aceite a,.slot-aceite button,.btn-sim{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 24px;border-radius:999px;background:var(--ouro-claro);color:var(--tinta);font:700 1.12rem/1.25 var(--sans);text-decoration:none;border:0;cursor:pointer}
+.slot-recusa a,.slot-recusa button,.btn-nao{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 24px;border-radius:999px;background:transparent;color:inherit;font:700 1.08rem/1.25 var(--sans);text-decoration:none;border:2px solid currentColor;cursor:pointer}
+.topo .slot-recusa a,.topo .slot-recusa button,.topo .btn-nao{color:var(--papel)}
+[aria-disabled="true"]{cursor:not-allowed;opacity:.8}
+/* Kiwify: o script injeta estilos !important em [data-upsell-url] e [id^=kiwify-upsell-...]. As regras por id abaixo
+   vencem por especificidade e mantêm aceitar e recusar com o mesmo tamanho (58px), como aprovado. */
+#kiwify-upsell-lLRsJ6a{display:grid!important;gap:14px!important;padding:0!important;margin:0!important;max-width:none!important;background:none!important;border:0!important}
+#kiwify-upsell-lLRsJ6a #kiwify-upsell-trigger-lLRsJ6a,#kiwify-upsell-lLRsJ6a #kiwify-upsell-cancel-trigger-lLRsJ6a{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;min-height:58px!important;height:auto!important;margin:0!important;padding:14px 24px!important;border-radius:999px!important;font:700 1.12rem/1.25 var(--sans)!important;text-align:center!important;text-decoration:none!important;text-transform:none!important;letter-spacing:normal!important;box-shadow:none!important;cursor:pointer!important}
+#kiwify-upsell-lLRsJ6a #kiwify-upsell-trigger-lLRsJ6a{background:var(--ouro-claro)!important;color:var(--tinta)!important;border:0!important}
+#kiwify-upsell-lLRsJ6a #kiwify-upsell-cancel-trigger-lLRsJ6a{background:transparent!important;color:var(--papel)!important;border:2px solid currentColor!important;font-size:1.08rem!important}
+#kiwify-upsell-lLRsJ6a #kiwify-upsell-trigger-lLRsJ6a.kiwify-upsell-busy{opacity:.7!important;cursor:wait!important}
+/* A Kiwify monta acima do "Sim" um seletor de parcelas (cartão); o rótulo dela vem escuro, e o fundo aqui é escuro */
+#kiwify-upsell-lLRsJ6a .kiwify-upsell-inline-label{color:var(--papel)!important;font:400 1rem/1.4 var(--sans)!important;text-align:left!important}
+#kiwify-upsell-lLRsJ6a .kiwify-upsell-inline-select{font:400 1rem/1.3 var(--sans)!important;min-height:48px!important}
+.aviso-previa{display:none;margin:6px 0 0;font-size:.86rem;font-weight:700}
+.previa .aviso-previa{display:block}
+.topo .aviso-previa{color:var(--ouro-claro)}
+.claro .aviso-previa{color:var(--ouro)}
+.topo-interno{padding:8px 0 70px}
+section.claro{padding:64px 0}
+.lista{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.lista li{position:relative;padding:14px 16px 14px 50px;background:#fff;border:1px solid var(--linha);border-radius:14px;line-height:1.45}
+.lista li::before{content:"";position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--lilas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231f1b3a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.entrega{background:var(--lilas);border-radius:14px;padding:16px 20px;margin:0 0 30px}
+.dados{font-size:.98rem;color:var(--tinta2);margin-top:30px}
+.confirmar{background:#fde9b8;color:#5b3a00;border-radius:4px;padding:0 4px;font-weight:700}
+footer{background:var(--papel2);border-top:1px solid var(--linha);padding:32px 0 44px;font-size:.92rem;color:var(--tinta2)}
+footer .ident{margin:14px 0 0;color:var(--tinta)}
+.faixa-previa{display:none}
+.previa .faixa-previa{display:block;position:fixed;right:12px;bottom:12px;z-index:20;font:700 12.5px/1.3 var(--sans);padding:7px 14px;border-radius:999px;background:#16142a;color:#f1f2f5;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+@media (max-width:760px){body{font-size:17px}section.claro{padding:50px 0}}
+</style>
+<!-- Traqueamento (05-measurement.md, adendo 09/12/2026). Antes do fim do head. data-consent-key: o app lê a escolha do banner;
+     click id, fbp e fbc só com "aceito". Não mudar data-ws. -->
+<script async src="https://rastreio.singullargroup.com/api/publico/coleta/s.js" data-ws="efb99e04-b07d-43ff-8273-e6aee9530ec1" data-consent-key="cn_cookies_anuncios" data-checkout-hosts="pay.kiwify.com.br"></script>
+</head>
+<body>
+<p class="faixa-previa" role="note">Prévia local · botões da Kiwify desligados</p>
+
+<header class="topo">
+  <div class="estreito barra"><span class="marca"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13.00" cy="3.00" r="1.80" fill="#cfc9e6"/><circle cx="19.43" cy="5.34" r="1.80" fill="#cfc9e6"/><circle cx="22.85" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="21.66" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="16.42" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="9.58" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="4.34" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="3.15" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="6.57" cy="5.34" r="2.43" fill="#e8c48a"/></svg><span>Ciclo Nove</span></span></div>
+  <div class="estreito topo-interno">
+    <p class="olho">Uma oferta opcional. O seu guia não depende dela.</p>
+    <h1>O guia fala do número. O Mapa fala com o seu nome.</h1>
+    <p class="produto"><strong>Mapa 2027 Personalizado</strong></p>
+    <p class="preco">De <s>R$ 197</s> por <span class="nw"><strong>R$ 97</strong>,</span> <span class="nw">pagamento único</span></p>
+    <p class="so-aqui">R$ 97 é o preço desta página. Pelo link do guia, o Mapa custa R$ 197.</p>
+    <div class="escolha">
+      <!-- KIWIFY: botões (1/2). HTML gerado no painel da Kiwify em 09/12/2026.
+           Não mudar os ids nem repetir este bloco. Textos: os aprovados da página (a Kiwify mantém o texto do HTML).
+           Acréscimos nossos: role/tabindex no "Não" (era só uma div) e data-previa-btn (desliga na prévia local). -->
+      <div id="kiwify-upsell-lLRsJ6a" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#e8c48a;--kiwify-upsell-accept-color:#1f1b3a;--kiwify-upsell-decline-color:#fbf7ef">
+        <button id="kiwify-upsell-trigger-lLRsJ6a" type="button" data-previa-btn>Sim, quero meu Mapa por R$ 97</button>
+        <div id="kiwify-upsell-cancel-trigger-lLRsJ6a" role="button" tabindex="0" data-previa-btn>Não, quero só o meu guia</div>
+      </div>
+      <!-- /KIWIFY: botões (1/2) -->
+      <p class="aviso-previa">Prévia: os botões só funcionam na página publicada, logo depois da compra do guia.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="claro" aria-labelledby="t-acrescenta">
+    <div class="estreito">
+      <h2 id="t-acrescenta">O que o Mapa acrescenta</h2>
+      <ul class="lista">
+        <li><strong>Expressão:</strong> o seu jeito de agir</li>
+        <li><strong>Motivação:</strong> o que move você</li>
+        <li><strong>Impressão:</strong> o que os outros percebem primeiro</li>
+        <li><strong>Caminho de Vida:</strong> a direção de fundo</li>
+        <li>Para cada um deles: amor, trabalho, bem-estar, 2027 e um exercício</li>
+        <li>Como os seus números se combinam e um plano por trimestre</li>
+        <li>O seu Ano Pessoal e os 12 meses do guia, aprofundados mês a mês</li>
+      </ul>
+      <p class="entrega">PDF por e-mail em até 2 dias úteis depois que recebemos o seu nome completo e a data de nascimento.</p>
+      <div class="escolha">
+        <!-- KIWIFY: botões (2/2). NÃO colar outro HTML da Kiwify aqui (o id só pode existir uma vez).
+             Estes botões repassam o clique para os de verdade, no topo (script no fim da página). -->
+        <div class="slot-aceite"><button type="button" class="btn-sim" data-kiwify-repasse="aceite" data-previa-btn>Sim, quero meu Mapa por R$ 97</button></div>
+        <div class="slot-recusa"><button type="button" class="btn-nao" data-kiwify-repasse="recusa" data-previa-btn>Não, quero só o meu guia</button></div>
+        <!-- /KIWIFY: botões (2/2) -->
+        <p class="aviso-previa">Prévia: os botões só funcionam na página publicada, logo depois da compra do guia.</p>
+      </div>
+      <p class="dados"><strong>Seus dados:</strong> servem só para calcular e entregar o seu Mapa, sem uso em anúncios e sem venda a ninguém. Apagamos dos nossos arquivos 30 dias depois da entrega. Exclusão antes: <span data-campo="emailSuporte">contato@ciclonove.com.br</span>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="estreito">
+    <p>A numerologia é uma ferramenta de autoconhecimento e reflexão, sem base científica, e não substitui orientação médica, psicológica, financeira ou jurídica.</p>
+    <p class="ident">Ciclo Nove · vendido por Singullar Tecnologia Ltda · CNPJ 30.536.573/0001-03 · Rua Carlos Sampaio, 331, cj. 41, São Paulo/SP, CEP 01333-000 · suporte: <span data-campo="emailSuporte">contato@ciclonove.com.br</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var C = window.CICLO_NOVE_OFERTA || {};
+  if (!C.kiwifyColado) {
+    document.documentElement.classList.add("previa");
+    document.querySelectorAll("[data-previa-btn]").forEach(function(b){ b.setAttribute("role", "button"); b.setAttribute("aria-disabled", "true"); b.setAttribute("tabindex", "0");
+      b.addEventListener("click", function(e){ e.preventDefault(); }); });
+  }
+  // "Não" da Kiwify é uma div: Enter e Espaço também acionam (teclado)
+  var cancelar = document.getElementById("kiwify-upsell-cancel-trigger-lLRsJ6a");
+  if (cancelar) cancelar.addEventListener("keydown", function(e){
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cancelar.click(); } });
+  // Botões do fim: levam até os botões da Kiwify no topo e repassam o clique
+  document.querySelectorAll("[data-kiwify-repasse]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      e.preventDefault();
+      if (!C.kiwifyColado) return;
+      var alvo = document.getElementById(b.getAttribute("data-kiwify-repasse") === "aceite"
+        ? "kiwify-upsell-trigger-lLRsJ6a" : "kiwify-upsell-cancel-trigger-lLRsJ6a");
+      if (!alvo) return;
+      alvo.scrollIntoView({ behavior: "smooth", block: "center" });
+      alvo.click();
+    });
+  });
+  var v = (C.vendedor || "").trim(), m = (C.emailSuporte || "").trim();
+  if (v) document.querySelectorAll('[data-campo="vendedor"]').forEach(function(el){ el.textContent = v; });
+  if (m) document.querySelectorAll('[data-campo="emailSuporte"]').forEach(function(el){
+    el.textContent = ""; var a = document.createElement("a"); a.href = "mailto:" + m; a.textContent = m; el.appendChild(a); });
+})();
+</script>
+<!-- KIWIFY: script do upsell (gerado no painel em 09/12/2026). A prévia local tira esta linha. -->
+<script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
+</body>
+</html>

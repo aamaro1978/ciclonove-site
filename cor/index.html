@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua cor de 2027 · Ciclo Nove</title>
+<meta name="description" content="Duas perguntas e você vê a cor que a Ciclo Nove dá ao seu Ano Pessoal e o que a numerologia indica para ele. É grátis; para ver o resultado, você informa nome, e-mail e celular.">
+<meta property="og:title" content="Sua cor de 2027 · Ciclo Nove">
+<meta property="og:description" content="Duas perguntas e você vê a cor que a Ciclo Nove dá ao seu Ano Pessoal e o que a numerologia indica para ele. É grátis; para ver o resultado, você informa nome, e-mail e celular.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://ciclonove.com.br/cor/">
+<meta property="og:url" content="https://ciclonove.com.br/cor/">
+<meta property="og:image" content="https://ciclonove.com.br/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa do guia Previsões 2027, Ciclo Nove">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f1b3a">
+<link rel="icon" href="/assets/favicon.svg">
+
+<script>
+/* =====================================================================
+   ÚNICO LUGAR PARA PREENCHER (/cor/)
+   - endpoint:            onde o contato é gravado (Worker da Cloudflare na conta do dono)
+   - checkoutGuia:        link do checkout do guia (R$ 37). A página preserva as utm_* da visita,
+                          põe a cor em utm_term=cor-N e acrescenta src=cor e sck=cor-resultado
+                          (e o fbclid, se veio). Sem nenhuma utm_*: site / organico / cn-prev2027.
+                          (05-measurement.md, seções 4.2 e 4.3)
+   - pixelId:             ID do Meta Pixel. Vazio = Pixel nunca carrega. Com ID, só carrega
+                          depois de "Aceitar cookies de anúncios".
+   - turnstileSiteKey:    chave PÚBLICA do Cloudflare Turnstile (opcional). A chave secreta fica só no Worker.
+   - emailSuporte:        troca contato@ciclonove.com.br (contato@ciclonove.com.br, ativo desde 09/12/2026)
+   - servicoArmazenamento: troca [SERVIÇO DE ARMAZENAMENTO] no aviso de privacidade
+   - regiaoBanco:         troca [REGIÃO DO BANCO] (região onde o banco D1 guarda os dados; se o serviço
+                          não for a Cloudflare, o Diretor de Copy tira a frase da Cloudflare)
+   Sem endpoint ou checkout: prévia (o contato não é enviado; nada é gravado).
+   Nenhuma chave secreta aqui.
+   ===================================================================== */
+window.CICLO_NOVE_COR = {
+  endpoint: "https://ciclonove.com.br/api/contato",
+  checkoutGuia: "https://pay.kiwify.com.br/usG1gCv",
+  pixelId: "1014109427913666",
+  turnstileSiteKey: "",
+  emailSuporte: "contato@ciclonove.com.br",  // ativo desde 09/12/2026: Cloudflare Email Routing → singullarco@gmail.com (teste de chegada confirmado pelo dono)
+  servicoArmazenamento: "Cloudflare (Workers e D1)",
+  regiaoBanco: "América do Norte, leste dos EUA"
+};
+</script>
+
+<style>
+@font-face{font-family:"CN Serif";src:url(/assets/DMSerifDisplay-Regular.sub.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CN Sans";src:url(/assets/Lato-Regular.sub.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"CN Sans";src:url(/assets/Lato-Bold.sub.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--tinta:#1f1b3a;--tinta2:#4a4566;--papel:#fbf7ef;--papel2:#f3eee4;--ouro:#8a5717;--ouro-claro:#e8c48a;--lilas:#ece7f6;--linha:#ddd3c2;
+  --serif:"CN Serif",Georgia,serif;--sans:"CN Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--cor:#6A1B9A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--tinta);color:#ece9f6;font:400 18px/1.6 var(--sans)}
+.wrap{width:min(640px,100% - 40px);margin-inline:auto}
+.barra{padding:22px 0}
+.marca{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.3rem;color:var(--papel);text-decoration:none}
+.marca svg{width:26px;height:26px}
+main{flex:1;padding:12px 0 56px}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.12;color:var(--papel);margin:0 0 .45em}
+h1{font-size:clamp(2.3rem,7vw,3.6rem)}
+h2{font-size:clamp(1.8rem,5vw,2.5rem)}
+p{margin:0 0 1em}
+.tela[hidden]{display:none}
+.pontos{display:flex;gap:8px;margin:0 0 22px}
+.pontos span{width:28px;height:6px;border-radius:3px;background:#3a3466}
+.pontos span.feito{background:var(--ouro-claro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:14px 26px;border-radius:999px;background:var(--ouro-claro);color:var(--tinta);font:700 1.1rem/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.65;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:3px;border-radius:6px}
+h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+label{display:block;font-weight:700;margin:0 0 6px;color:var(--papel)}
+.apoio{color:#cfc9e6;margin-top:-6px}
+.duplo{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-bottom:22px}
+select,input[type=text],input[type=email],input[type=tel]{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:1px solid #4a4580;background:#2a2550;color:var(--papel);font:400 1.05rem var(--sans)}
+select:focus,input:focus{border-color:var(--ouro-claro);outline:none;box-shadow:0 0 0 3px rgba(232,196,138,.35)}
+.campo{margin-bottom:16px}
+.opcoes{display:grid;gap:12px}
+.opcoes button{min-height:58px;border-radius:14px;border:1px solid #4a4580;background:#2a2550;color:var(--papel);font:700 1.1rem var(--sans);cursor:pointer;text-align:left;padding:0 20px}
+.opcoes button:hover{border-color:var(--ouro-claro)}
+.troca{background:#2a2550;border-left:3px solid var(--ouro-claro);border-radius:12px;padding:12px 16px;color:#f1eee8}
+.caixa{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;margin:0 0 14px;font-size:.98rem;color:#e3dff2;font-weight:400}
+.caixa input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ouro-claro)}
+.aviso-curto{font-size:.92rem;color:#cfc9e6;margin:14px 0 18px}
+.aviso-curto a,.privacidade-link{color:var(--ouro-claro)}
+.isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ts{margin:0 0 14px}
+/* resultado */
+.resultado{background:var(--papel);color:var(--tinta);border-radius:24px;padding:30px 24px 26px;margin-top:6px}
+.resultado h2{color:var(--tinta)}
+.disco{width:120px;height:120px;border-radius:50%;background:var(--cor);margin:0 0 20px;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.numero{font-weight:700;color:var(--tinta2)}
+.convencao{font-size:.95rem;color:var(--tinta2);background:var(--lilas);border-radius:12px;padding:10px 14px}
+.area-rot{font:700 .82rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin:20px 0 8px}
+.oferta{background:var(--tinta);color:var(--papel);border-radius:18px;padding:22px 20px;margin-top:22px}
+.oferta h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.15;margin:0 0 10px;color:var(--papel)}
+.oferta p{color:#e3dff2}
+.aviso{font-size:.9rem;color:var(--tinta2);margin:18px 0 0}
+footer{border-top:1px solid #3a3466;padding:24px 0 34px;font-size:.88rem;color:#b9b3d6}
+/* cookies */
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:#fff;color:var(--tinta);border-radius:16px;padding:16px;box-shadow:0 16px 40px -14px rgba(0,0,0,.6);max-width:560px;margin-inline:auto}
+.cookies p{margin:0 0 12px;font-size:.95rem}
+.cookies .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookies button{min-height:48px;border-radius:999px;font:700 .98rem var(--sans);cursor:pointer;border:2px solid var(--tinta);background:transparent;color:var(--tinta)}
+.cookies button.sim{background:transparent;color:var(--tinta)}
+dialog{max-width:640px;width:calc(100% - 24px);border:0;border-radius:18px;padding:24px 22px;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:rgba(10,8,30,.6)}
+dialog h2{color:var(--tinta);font-size:1.5rem}
+dialog ul{padding-left:20px}
+dialog .fechar{margin-top:8px;min-height:48px;border-radius:999px;border:2px solid var(--tinta);background:transparent;font:700 1rem var(--sans);padding:0 22px;cursor:pointer}
+.faixa-previa{display:none}
+.previa .faixa-previa{display:block;position:fixed;right:12px;top:12px;z-index:20;font:700 12.5px/1.3 var(--sans);padding:7px 14px;border-radius:999px;background:#16142a;color:#f1f2f5;border:1px solid #3a3466}
+.confirmar{background:#fde9b8;color:#5b3a00;border-radius:4px;padding:0 4px;font-weight:700}
+</style>
+<script>
+/* Proteção do formulário de contato, registrada ANTES da tag do Traqueamento (abaixo), para ser o primeiro ouvinte
+   de "submit" na janela, na fase de captura. Ela para o evento ali: nenhum outro script (inclusive o s.js, mesmo vindo
+   do cache) lê nome, e-mail ou celular. O envio de verdade é feito por window.__cnEnviarContato, definido no fim da página. */
+window.addEventListener("submit", function(e){
+  var f = e.target;
+  if (!f || f.id !== "f-contato") return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if (typeof window.__cnEnviarContato === "function") window.__cnEnviarContato(e);
+}, true);
+</script>
+<!-- Traqueamento (05-measurement.md, adendo 09/12/2026). Antes do fim do head. data-consent-key: o app lê a escolha do banner;
+     click id, fbp e fbc só com "aceito". Não mudar data-ws. -->
+<script async src="https://rastreio.singullargroup.com/api/publico/coleta/s.js" data-ws="efb99e04-b07d-43ff-8273-e6aee9530ec1" data-consent-key="cn_cookies_anuncios" data-checkout-hosts="pay.kiwify.com.br"></script>
+</head>
+<body>
+<p class="faixa-previa" role="note">Prévia · contato não é enviado</p>
+<header class="wrap barra"><a class="marca" href="/" aria-label="Ciclo Nove"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13.00" cy="3.00" r="1.80" fill="#cfc9e6"/><circle cx="19.43" cy="5.34" r="1.80" fill="#cfc9e6"/><circle cx="22.85" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="21.66" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="16.42" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="9.58" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="4.34" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="3.15" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="6.57" cy="5.34" r="2.43" fill="#e8c48a"/></svg><span>Ciclo Nove</span></a></header>
+
+<main class="wrap" id="quiz" aria-live="polite">
+  <!-- 1. Abertura -->
+  <section class="tela" id="t-abertura">
+    <h1 data-t="telas.abertura.titulo"></h1>
+    <p data-t="telas.abertura.texto"></p>
+    <button class="btn" id="b-comecar" type="button" data-t="telas.abertura.botao"></button>
+  </section>
+
+  <!-- 2. Pergunta 1 -->
+  <section class="tela" id="t-p1" hidden>
+    <div class="pontos" aria-hidden="true"><span class="feito"></span><span></span><span></span></div>
+    <h2 id="h-p1" data-t="telas.p1.pergunta"></h2>
+    <p class="apoio" data-t="telas.p1.apoio"></p>
+    <form id="f-p1" novalidate>
+      <div class="duplo">
+        <div><label for="dia">Dia</label><select id="dia" required></select></div>
+        <div><label for="mes">Mês</label><select id="mes" required></select></div>
+      </div>
+      <button class="btn" type="submit" data-t="telas.p1.botao"></button>
+    </form>
+  </section>
+
+  <!-- 3. Pergunta 2 -->
+  <section class="tela" id="t-p2" hidden>
+    <div class="pontos" aria-hidden="true"><span class="feito"></span><span class="feito"></span><span></span></div>
+    <h2 data-t="telas.p2.pergunta"></h2>
+    <div class="opcoes" id="opcoes" role="group"></div>
+  </section>
+
+  <!-- 4. Contato -->
+  <section class="tela" id="t-contato" hidden>
+    <div class="pontos" aria-hidden="true"><span class="feito"></span><span class="feito"></span><span class="feito"></span></div>
+    <h2 data-t="telas.contato.titulo"></h2>
+    <p class="troca" data-t="telas.contato.troca"></p>
+    <form id="f-contato">
+      <div class="campo"><label for="nome" data-t="telas.contato.campos.0"></label><input id="nome" type="text" autocomplete="name" required minlength="2" maxlength="80"></div>
+      <div class="campo"><label for="email" data-t="telas.contato.campos.1"></label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+      <div class="campo"><label for="celular" data-t="telas.contato.campos.2"></label><input id="celular" type="tel" required autocomplete="tel-national" inputmode="tel" maxlength="20" pattern="[\d\s\(\)\+\-]{10,20}"></div>
+      <div class="isca" aria-hidden="true"><label for="site">Site</label><input id="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="caixa"><input id="c-18" type="checkbox" required><span data-t="telas.contato.maior"></span></label>
+      <label class="caixa"><input id="c-msg" type="checkbox"><span data-t="telas.contato.caixa_mensagens"></span></label>
+      <label class="caixa"><input id="c-ads" type="checkbox"><span data-t="telas.contato.caixa_anuncios"></span></label>
+      <div class="ts" id="ts"></div>
+      <p class="aviso-curto" id="aviso-curto"></p>
+      <button class="btn" type="submit" id="b-ver" data-t="telas.contato.botao"></button>
+    </form>
+  </section>
+
+  <!-- 5. Resultado -->
+  <section class="tela" id="t-resultado" hidden>
+    <div class="resultado">
+      <div class="disco" id="disco" role="img"></div>
+      <h2 id="r-titulo"></h2>
+      <p class="numero" id="r-numero"></p>
+      <p id="r-frase"></p>
+      <p class="convencao" data-t="telas.resultado.convencao"></p>
+      <p class="area-rot" id="r-area-rot"></p>
+      <p id="r-area"></p>
+      <div class="oferta">
+        <h3 data-t="telas.resultado.oferta_titulo"></h3>
+        <p id="r-oferta"></p>
+        <a class="btn" id="b-oferta" data-t="telas.resultado.botao"></a>
+      </div>
+      <p class="aviso" data-t="telas.resultado.aviso"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p id="rodape"></p></div></footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+  <p data-t="telas.cookies.texto"></p>
+  <div class="acoes"><button type="button" id="ck-nao" data-t="telas.cookies.recusar"></button><button type="button" class="sim" id="ck-sim" data-t="telas.cookies.aceitar"></button></div>
+</div>
+
+<dialog id="privacidade" aria-labelledby="priv-t">
+  <h2 id="priv-t">Aviso de privacidade do quiz "Sua cor de 2027"</h2>
+  <p><strong>Quem é o responsável.</strong> Ciclo Nove · vendido por Singullar Tecnologia Ltda · CNPJ 30.536.573/0001-03 · Rua Carlos Sampaio, 331, cj. 41, São Paulo/SP, CEP 01333-000 · suporte: contato@ciclonove.com.br</p>
+  <p><strong>O que coletamos e para quê.</strong></p>
+  <ul><li>Nome, e-mail e celular: condição para ver o resultado grátis e, por até 30 dias, saber se uma compra do guia veio do quiz. Só com a sua autorização, enviar conteúdos e ofertas por e-mail, WhatsApp ou SMS.</li><li>Dia e mês de nascimento, Ano Pessoal, cor e área escolhida: calcular e mostrar o resultado. O ano de nascimento não é pedido.</li><li>Data e hora, as suas escolhas de consentimento, a confirmação de 18 anos e a origem da visita: registrar o que você aceitou e medir o quiz.</li><li>Endereço de IP: contra envios repetidos e abuso, guardamos só um código gerado a partir dele (hash), sem o número original, por até 24 horas. Depois, apagamos.</li><li>Se você enviar o mesmo e-mail de novo, o nome e o celular já salvos não mudam. A cor, a área e as suas escolhas de consentimento passam a valer pelo último envio.</li></ul>
+  <p><strong>Quem recebe.</strong> Os dados do quiz ficam guardados na Cloudflare (serviços Workers e D1), que também recebe o seu IP em todo envio, por operar o formulário. O banco fica na América do Norte, no leste dos Estados Unidos, o que é uma transferência internacional dos dados. A Meta, só se você marcar a caixa de anúncios (e-mail e celular transformados em código, chamado hash, antes do envio, sem o texto original) ou aceitar os cookies de anúncios. Não vendemos os seus dados.</p>
+  <p><strong>Medição das visitas.</strong> A Singullar Tecnologia Ltda, vendedora da Ciclo Nove, registra as visitas, o botão em que você clicou, a origem do clique (de qual anúncio ou link você veio) e a origem da compra, com uma ferramenta própria. Isso fica ligado a um código aleatório guardado no seu navegador, que também vai no link de pagamento da Kiwify, para ligar a compra à visita. Essa medição começa ao abrir a página, antes da sua escolha sobre cookies. Ela não recebe o seu nome, e-mail ou celular informados no quiz. Só se você aceitar os cookies de anúncios entram também os identificadores de clique da Meta (fbclid, fbp e fbc) e o Pixel da Meta. Para pedir exclusão dos dados da medição, escreva para contato@ciclonove.com.br; a exclusão é feita em até 15 dias. Os dados da medição ficam em um computador da Singullar, com acesso pela Cloudflare. O IP e o navegador, na forma original, são apagados depois de 7 dias, na limpeza seguinte do sistema.</p>
+  <p><strong>Por quanto tempo.</strong> Sem autorização para mensagens ou anúncios, apagamos em até 30 dias depois do seu último envio. Com autorização, guardamos por 12 meses desde a sua última interação, ou até você retirar. Retirada a autorização, você sai das listas em até 7 dias.</p>
+  <p><strong>Seus direitos.</strong> Pela LGPD, você pode pedir acesso, correção ou exclusão pelo e-mail contato@ciclonove.com.br. A exclusão é feita em até 15 dias.</p>
+  <p>Só para maiores de 18 anos.</p>
+  <button type="button" class="fechar" id="priv-fechar">OK</button>
+</dialog>
+
+<script>
+window.QUIZ = {"versao": "2026-12-08", "telas": {"abertura": {"titulo": "Qual é a sua cor de 2027?", "texto": "Duas perguntas e você vê a cor que a Ciclo Nove dá ao seu Ano Pessoal e o que a numerologia indica para ele. É grátis; para ver o resultado, você informa nome, e-mail e celular.", "botao": "Descobrir minha cor"}, "p1": {"pergunta": "Em que dia e mês você nasceu?", "apoio": "O ano não é pedido.", "botao": "Continuar"}, "p2": {"pergunta": "Em que área você mais quer mudar em 2027?", "opcoes": ["Amor", "Trabalho", "Dinheiro", "Bem-estar"]}, "contato": {"titulo": "A sua cor está pronta.", "troca": "Para ver sua cor, informe seu nome, e-mail e celular. É essa a troca pelo resultado grátis.", "campos": ["Nome", "E-mail", "Celular"], "maior": "Confirmo que tenho 18 anos ou mais.", "caixa_mensagens": "Quero receber conteúdos e ofertas da Ciclo Nove por e-mail e por WhatsApp ou SMS. Posso cancelar quando quiser.", "caixa_anuncios": "Autorizo a Ciclo Nove a usar meu e-mail e celular, de forma protegida, para me mostrar anúncios no Facebook e no Instagram (Meta). Posso retirar quando quiser.", "aviso_curto": "Usamos seu nome, e-mail e celular para liberar o resultado grátis e medir se o quiz leva à compra do guia e, se você autorizar acima, para falar com você ou mostrar anúncios. Você pode pedir a exclusão a qualquer momento. Aviso de privacidade.", "botao": "Ver minha cor", "versao_consentimento": "cor-v1-2026-12-08"}, "cookies": {"texto": "Medimos as visitas e de onde vêm as compras com uma ferramenta da Singullar Tecnologia Ltda, que vende a Ciclo Nove. Ela guarda um código aleatório neste navegador, sem cookies de anúncios. Os cookies de anúncios da Meta só entram se você aceitar. O quiz funciona do mesmo jeito sem eles, e a sua escolha vale também para a página de vendas.", "aceitar": "Aceitar cookies de anúncios", "recusar": "Recusar"}, "resultado": {"titulo": "Sua cor de 2027: {cor}", "numero": "Ano Pessoal {n}: {ideia}", "convencao": "Na Ciclo Nove, cada Ano Pessoal tem uma cor. É uma convenção nossa, para você reconhecer o tema do ano.", "rotulo_area": "Em {area}", "oferta_titulo": "O seu ano inteiro está no guia Previsões 2027", "oferta_preco": "PDF · R$ 37, pagamento único.", "botao": "Quero meu guia 2027", "aviso": "A numerologia é uma ferramenta de autoconhecimento e reflexão, sem base científica, e não substitui orientação médica, psicológica, financeira ou jurídica.", "rodape": "Ciclo Nove · vendido por Singullar Tecnologia Ltda · CNPJ 30.536.573/0001-03 · Rua Carlos Sampaio, 331, cj. 41, São Paulo/SP, CEP 01333-000 · suporte: contato@ciclonove.com.br"}}, "oferta_por_area": {"amor": "No guia, o seu capítulo traz Amor e relações e os 12 meses, um a um.", "trabalho": "No guia, o seu capítulo traz Trabalho e dinheiro e os 12 meses, um a um.", "dinheiro": "No guia, o seu capítulo traz Trabalho e dinheiro, sem promessa de ganho, e os 12 meses, um a um.", "bem-estar": "No guia, o seu capítulo traz Bem-estar e os 12 meses, um a um."}, "resultados": {"1": {"cor": "Vermelho", "hex": "#C62828", "ideia": "começo e iniciativa", "frase": "A numerologia indica um ano para escolher uma direção e dar o primeiro passo.", "areas": {"amor": "Diga o que você quer em vez de esperar que adivinhem. Um começo a dois também conta: um plano, um hábito, uma conversa nova.", "trabalho": "Tire do papel uma ideia que dependa mais de você. Faça a versão pequena primeiro e dê a ela uma data.", "dinheiro": "Antes de começar algo, escreva quanto pode arriscar sem apertar as contas. Esse teto vale mais que a empolgação.", "bem-estar": "A pressa de largada pede um freio: marque um horário para parar e respeite como um compromisso."}}, "2": {"cor": "Laranja", "hex": "#EF6C00", "ideia": "parcerias e paciência", "frase": "A numerologia indica um ano para construir junto, ouvir e esperar o ponto.", "areas": {"amor": "Conversas adiadas pedem espaço. Ouvir até o fim pode aproximar mais do que ter razão.", "trabalho": "Procure quem some com você e deixe os acordos por escrito: quem faz o quê e até quando.", "dinheiro": "Se for dividir despesas, combinem antes quem paga o quê. Clareza protege a relação e o bolso.", "bem-estar": "Repare quais ambientes deixam você em paz. Algumas linhas no fim do dia ajudam a separar o seu do alheio."}}, "3": {"cor": "Amarelo", "hex": "#F9A825", "ideia": "expressão e criatividade", "frase": "A numerologia indica um ano para se expressar, criar e encontrar gente.", "areas": {"amor": "Resgate o humor e o programa diferente. Dizer o que sente, sem ensaio demais, pode abrir caminho.", "trabalho": "Mostre o que faz: apresente um resultado, publique uma ideia, termine antes de começar a próxima.", "dinheiro": "Ano de convites. Defina um valor mensal para lazer e anote o que passar dele.", "bem-estar": "Alegria também cansa. Intercale dias cheios com noites sem programa."}}, "4": {"cor": "Verde", "hex": "#2E7D32", "ideia": "estrutura e constância", "frase": "A numerologia indica um ano para arrumar a base e trabalhar no que dura.", "areas": {"amor": "O afeto aparece em atitudes: cumprir o combinado, dividir tarefas, planejar juntos.", "trabalho": "Crie uma rotina simples e repita. Divida a meta grande em entregas semanais.", "dinheiro": "Liste gastos fixos, dívidas e o que dá para guardar. Primeiro a clareza, depois os planos.", "bem-estar": "Coloque a pausa na agenda. Rotina só de obrigação pesa."}}, "5": {"cor": "Azul-celeste", "hex": "#0288D1", "ideia": "mudança e movimento", "frase": "A numerologia indica um ano de movimento, curiosidade e mudança de ares.", "areas": {"amor": "A rotina pede novidade. Falem de espaço próprio sem tratar o pedido como ameaça.", "trabalho": "Experimente antes de trocar de vez: uma aula, um projeto piloto, um método novo.", "dinheiro": "Antes de uma mudança grande, calcule por quantos meses as contas se sustentam se ela demorar.", "bem-estar": "Com muita novidade, tenha um ponto fixo no dia, como uma caminhada no mesmo horário."}}, "6": {"cor": "Anil", "hex": "#283593", "ideia": "casa, cuidado e responsabilidade", "frase": "A numerologia indica um ano de casa, vínculos e compromissos.", "areas": {"amor": "Um gesto concreto repara mais que uma promessa. Repare também em quem cuida de você.", "trabalho": "Aceite pedidos extras que tenham prazo claro. O resto pode ser dividido.", "dinheiro": "Antes de assumir a despesa de alguém, decida quanto pode ficar sem receber de volta.", "bem-estar": "Reserve um horário da semana que seja só seu. Quem cuida também precisa de cuidado."}}, "7": {"cor": "Violeta", "hex": "#6A1B9A", "ideia": "reflexão e estudo", "frase": "A numerologia indica um ano para olhar para dentro, estudar e entender.", "areas": {"amor": "Querer silêncio não é querer distância. Explique isso a quem está perto.", "trabalho": "Aprofunde um assunto. Revise antes de assinar e dê prazo para sair da dúvida.", "dinheiro": "Antes de um gasto alto, durma uma noite. Duas, se houver alguém apressando.", "bem-estar": "Alterne tela e leitura com algo feito com as mãos ou ao ar livre."}}, "8": {"cor": "Dourado", "hex": "#B8860B", "ideia": "realização e gestão", "frase": "A numerologia indica um ano para decidir, organizar e assumir o comando.", "areas": {"amor": "A agenda cheia pode empurrar o afeto para depois. Marque o tempo a dois e cumpra.", "trabalho": "Defina uma meta que dê para medir e prepare os argumentos antes de negociar.", "dinheiro": "Encare os números como estão. Separe o que é pessoal do que é do trabalho.", "bem-estar": "Cobrança alta pede válvula: movimento, riso e hora certa de desligar."}}, "9": {"cor": "Branco-pérola", "hex": "#F4F1EA", "contorno": "#9E9E9E", "ideia": "encerramento e desapego", "frase": "A numerologia indica um ano para concluir, agradecer e abrir espaço.", "areas": {"amor": "Faça o balanço com calma: o que amadureceu merece ser dito, e o que acabou pode ser solto.", "trabalho": "Termine o que está quase pronto e documente o que só você sabe.", "dinheiro": "Quite o que for possível e cancele o que paga sem usar.", "bem-estar": "Finais mexem com a gente. Conversar com alguém de confiança ajuda a soltar."}}}, "privacidade_md": "**Aviso de privacidade do quiz \"Sua cor de 2027\"**\n\n**Quem é o responsável.** Ciclo Nove · vendido por Singullar Tecnologia Ltda · CNPJ 30.536.573/0001-03 · Rua Carlos Sampaio, 331, cj. 41, São Paulo/SP, CEP 01333-000 · suporte: contato@ciclonove.com.br\n\n**O que coletamos e para quê.**\n- Nome, e-mail e celular: condição para ver o resultado grátis e, por até 30 dias, saber se uma compra do guia veio do quiz. Só com a sua autorização, enviar conteúdos e ofertas por e-mail, WhatsApp ou SMS.\n- Dia e mês de nascimento, Ano Pessoal, cor e área escolhida: calcular e mostrar o resultado. O ano de nascimento não é pedido.\n- Data e hora, as suas escolhas de consentimento, a confirmação de 18 anos e a origem da visita: registrar o que você aceitou e medir o quiz.\n- Endereço de IP: contra envios repetidos e abuso, guardamos só um código gerado a partir dele (hash), sem o número original, por até 24 horas. Depois, apagamos.\n- Se você enviar o mesmo e-mail de novo, o nome e o celular já salvos não mudam. A cor, a área e as suas escolhas de consentimento passam a valer pelo último envio.\n\n**Quem recebe.** Os dados do quiz ficam guardados na Cloudflare (serviços Workers e D1), que também recebe o seu IP em todo envio, por operar o formulário. O banco fica na América do Norte, no leste dos Estados Unidos, o que é uma transferência internacional dos dados. A Meta, só se você marcar a caixa de anúncios (e-mail e celular transformados em código, chamado hash, antes do envio, sem o texto original) ou aceitar os cookies de anúncios. Não vendemos os seus dados.\n\n**Medição das visitas.** A Singullar Tecnologia Ltda, vendedora da Ciclo Nove, registra as visitas, o botão em que você clicou, a origem do clique (de qual anúncio ou link você veio) e a origem da compra, com uma ferramenta própria. Isso fica ligado a um código aleatório guardado no seu navegador, que também vai no link de pagamento da Kiwify, para ligar a compra à visita. Essa medição começa ao abrir a página, antes da sua escolha sobre cookies. Ela não recebe o seu nome, e-mail ou celular informados no quiz. Só se você aceitar os cookies de anúncios entram também os identificadores de clique da Meta (fbclid, fbp e fbc) e o Pixel da Meta. Para pedir exclusão dos dados da medição, escreva para contato@ciclonove.com.br; a exclusão é feita em até 15 dias. Os dados da medição ficam em um computador da Singullar, com acesso pela Cloudflare. O IP e o navegador, na forma original, são apagados depois de 7 dias, na limpeza seguinte do sistema.\n\n**Por quanto tempo.** Sem autorização para mensagens ou anúncios, apagamos em até 30 dias depois do seu último envio. Com autorização, guardamos por 12 meses desde a sua última interação, ou até você retirar. Retirada a autorização, você sai das listas em até 7 dias.\n\n**Seus direitos.** Pela LGPD, você pode pedir acesso, correção ou exclusão pelo e-mail contato@ciclonove.com.br. A exclusão é feita em até 15 dias.\n\nSó para maiores de 18 anos.", "instrucao": "No resultado, mostrar só o parágrafo da área escolhida e a frase de oferta da mesma área."};
+</script>
+<script>
+(function(){
+  "use strict";
+  var Q = window.QUIZ, C = window.CICLO_NOVE_COR || {};
+  var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  var DIAS_MES = [31,29,31,30,31,30,31,31,30,31,30,31];
+  var AREAS = ["amor","trabalho","dinheiro","bem-estar"];
+  var estado = { dia: null, mes: null, area: null, t0: Date.now(), ap: null };
+  var previa = !C.endpoint || !C.checkoutGuia;
+  if (previa) document.documentElement.classList.add("previa");
+
+  function get(caminho){ return caminho.split(".").reduce(function(o,k){ return o == null ? o : o[k]; }, Q); }
+  function preencher(t, mapa){ return t.replace(/\{(\w+)\}/g, function(m,k){ return k in mapa ? mapa[k] : m; }); }
+  // contato@ciclonove.com.br, [SERVIÇO DE ARMAZENAMENTO] e [REGIÃO DO BANCO]: troca pelo valor configurado; vazio = marcador visível
+  function marcadores(el){
+    var trocas = { "contato@ciclonove.com.br": C.emailSuporte, "[SERVIÇO DE ARMAZENAMENTO]": C.servicoArmazenamento, "[REGIÃO DO BANCO]": C.regiaoBanco };
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nos = [];
+    while (walker.nextNode()) nos.push(walker.currentNode);
+    nos.forEach(function(no){
+      Object.keys(trocas).forEach(function(m){
+        if (no.nodeValue.indexOf(m) < 0) return;
+        var v = (trocas[m] || "").trim();
+        if (v) { no.nodeValue = no.nodeValue.split(m).join(v); return; }
+        var partes = no.nodeValue.split(m), frag = document.createDocumentFragment();
+        partes.forEach(function(p, i){ frag.appendChild(document.createTextNode(p));
+          if (i < partes.length - 1) { var s = document.createElement("span"); s.className = "confirmar"; s.textContent = m; frag.appendChild(s); } });
+        no.parentNode.replaceChild(frag, no);
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = String(get(el.getAttribute("data-t"))).replace(/R\$ /g, "R$\u00a0"); });
+  // aviso curto: "Aviso de privacidade." vira link para o aviso completo
+  (function(){
+    var t = get("telas.contato.aviso_curto"), alvo = "Aviso de privacidade", el = document.getElementById("aviso-curto");
+    var i = t.lastIndexOf(alvo);
+    if (i < 0) { el.textContent = t; return; }
+    el.appendChild(document.createTextNode(t.slice(0, i)));
+    var a = document.createElement("a"); a.href = "#privacidade"; a.className = "privacidade-link"; a.textContent = alvo;
+    a.addEventListener("click", function(e){ e.preventDefault(); document.getElementById("privacidade").showModal(); });
+    el.appendChild(a); el.appendChild(document.createTextNode(t.slice(i + alvo.length)));
+  })();
+  document.getElementById("rodape").textContent = get("telas.resultado.rodape");
+  marcadores(document.getElementById("rodape")); marcadores(document.getElementById("privacidade"));
+  document.getElementById("priv-fechar").addEventListener("click", function(){ document.getElementById("privacidade").close(); });
+
+  // ---------- UTMs da visita (só nesta aba)
+  var utm = {};
+  new URLSearchParams(location.search).forEach(function(v,k){ if (/^utm_[a-z_]+$/.test(k) && v) utm[k] = v.slice(0,200); else if (k === "fbclid" && v) utm[k] = v.slice(0,500); });
+  try { if (Object.keys(utm).length) sessionStorage.setItem("cn_utm_cor", JSON.stringify(utm)); else utm = JSON.parse(sessionStorage.getItem("cn_utm_cor") || "{}"); } catch(e){}
+  var utmSo = {}; Object.keys(utm).forEach(function(k){ if (k !== "fbclid") utmSo[k] = utm[k]; });
+  var base = { utm_content: utm.utm_content || "", pagina: "cor" };   // vai em todos os eventos
+  // Contrato do Traqueamento: sck = utm_source|utm_medium|utm_campaign|utm_content (até 30, sem "_"), src = canal.
+  function cnLimpo(v){ return String(v || "").trim().replace(/[|&#?=\s_]+/g, "-").slice(0, 100); }
+  function cnSck(u){ var p = [u.utm_source, u.utm_medium, u.utm_campaign, u.utm_content].map(cnLimpo); if (!p[0]) return "";
+    while (p.length > 1 && !p[p.length - 1]) p.pop(); while (p.length > 1 && p.join("|").length > 30) p.pop(); return p.join("|").slice(0, 30); }
+  function cnAceitou(){ try { return localStorage.getItem("cn_cookies_anuncios") === "aceito"; } catch (e) { return false; } }
+  function cnOrigem(u, utm, fbclid, botao, pagina){   // u: URL do checkout; utm: utm_* que vão no link
+    var s = cnSck(utm); if (s) u.searchParams.set("sck", s);
+    var c = cnLimpo(utm.utm_source).slice(0, 30); if (c) u.searchParams.set("src", c);
+    u.searchParams.set("s2", botao); u.searchParams.set("s3", pagina);   // s1 fica para o visitante (xcod), posto pelo app
+    if (fbclid && cnAceitou()) u.searchParams.set("fbclid", fbclid); else u.searchParams.delete("fbclid");
+  }
+  function comBase(p){ var o = {}; Object.keys(base).forEach(function(k){ o[k] = base[k]; }); Object.keys(p || {}).forEach(function(k){ o[k] = p[k]; }); return o; }
+
+  // ---------- Meta Pixel: só com ID e com aceite de cookies. Nada de dado pessoal nos parâmetros.
+  var pixelPronto = false;
+  function carregarPixel(){
+    if (pixelPronto || !/^\d{5,20}$/.test(String(C.pixelId || ""))) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", String(C.pixelId));
+    window.fbq("track", "PageView", { utm_campaign: utm.utm_campaign || "", utm_content: utm.utm_content || "", pagina: "cor" });
+    pixelPronto = true;
+  }
+  function evento(nome, params, padrao){
+    if (!pixelPronto) return;
+    window.fbq(padrao ? "track" : "trackCustom", nome, params || {});
+  }
+  var escolhaCookies = null; try { escolhaCookies = localStorage.getItem("cn_cookies_anuncios"); } catch(e){}
+  if (C.pixelId) {
+    if (escolhaCookies === "aceito") carregarPixel();
+    else if (escolhaCookies !== "recusado") document.getElementById("cookies").hidden = false;
+  }
+  document.getElementById("ck-sim").addEventListener("click", function(){ try{ localStorage.setItem("cn_cookies_anuncios","aceito"); }catch(e){} document.getElementById("cookies").hidden = true; carregarPixel(); if (window.lt) window.lt.consent(true); });
+  document.getElementById("ck-nao").addEventListener("click", function(){ try{ localStorage.setItem("cn_cookies_anuncios","recusado"); }catch(e){} document.getElementById("cookies").hidden = true; if (window.lt) window.lt.consent(false); });
+
+  // ---------- Turnstile (opcional, chave pública)
+  if (C.turnstileSiteKey) {
+    var s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; s.async = true; s.defer = true; document.head.appendChild(s);
+    var w = document.createElement("div"); w.className = "cf-turnstile"; w.setAttribute("data-sitekey", C.turnstileSiteKey); document.getElementById("ts").appendChild(w);
+  }
+
+  // ---------- navegação
+  function mostrar(id){
+    document.querySelectorAll(".tela").forEach(function(t){ t.hidden = t.id !== id; });
+    var foco = document.querySelector("#" + id + " h1, #" + id + " h2"); if (foco) { foco.setAttribute("tabindex","-1"); foco.focus({preventScroll:true}); }
+    window.scrollTo(0, 0);
+  }
+  function anoPessoal(d, m){
+    var s = (String(d).padStart(2,"0") + String(m).padStart(2,"0") + "2027").split("").reduce(function(a,c){ return a + Number(c); }, 0);
+    while (s > 9) s = String(s).split("").reduce(function(a,c){ return a + Number(c); }, 0);
+    return s;
+  }
+
+  var selDia = document.getElementById("dia"), selMes = document.getElementById("mes");
+  selDia.add(new Option("—", "")); selMes.add(new Option("—", ""));
+  for (var d = 1; d <= 31; d++) selDia.add(new Option(String(d).padStart(2,"0"), d));
+  MESES.forEach(function(m,i){ selMes.add(new Option(m, i + 1)); });
+  function validarData(){
+    var d = Number(selDia.value), m = Number(selMes.value);
+    selDia.setCustomValidity(""); selMes.setCustomValidity("");
+    if (m && d > DIAS_MES[m - 1]) selDia.setCustomValidity(" ");
+    return d && m && d <= DIAS_MES[m - 1];
+  }
+  selDia.addEventListener("change", validarData); selMes.addEventListener("change", validarData);
+
+  document.getElementById("b-comecar").addEventListener("click", function(){ evento("quiz_iniciado", comBase()); mostrar("t-p1"); });
+  document.getElementById("f-p1").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!validarData()) { (selDia.value && selMes.value ? selDia : (selDia.value ? selMes : selDia)).reportValidity(); return; }
+    estado.dia = Number(selDia.value); estado.mes = Number(selMes.value);
+    evento("quiz_etapa", comBase({ etapa: 1 })); mostrar("t-p2");
+  });
+  var caixaOp = document.getElementById("opcoes");
+  get("telas.p2.opcoes").forEach(function(rot, i){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = rot;
+    b.addEventListener("click", function(){ if (!estado.dia) { mostrar("t-p1"); return; } estado.area = AREAS[i]; evento("quiz_etapa", comBase({ etapa: 2 })); mostrar("t-contato"); });
+    caixaOp.appendChild(b);
+  });
+
+  // ---------- contato → resultado
+  var form = document.getElementById("f-contato"), botao = document.getElementById("b-ver");
+  // O script do Traqueamento lê nome, e-mail e celular de qualquer formulário enviado. Aqui ele não pode: o contato só vai
+  // ao nosso banco (worker) e a Meta só recebe com a caixa 2.
+  // A proteção está no <head>, antes da tag do Traqueamento; ela chama esta função.
+  window.__cnEnviarContato = enviarContato;
+  function enviarContato(e){
+    e.preventDefault();
+    if (!estado.dia || !estado.mes) { mostrar("t-p1"); return; }
+    if (!estado.area) { mostrar("t-p2"); return; }
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    botao.disabled = true;
+    var ap = anoPessoal(estado.dia, estado.mes);
+    var dados = {
+      nome: document.getElementById("nome").value, email: document.getElementById("email").value,
+      celular: document.getElementById("celular").value, dia: estado.dia, mes: estado.mes, area: estado.area,
+      consentMensagens: document.getElementById("c-msg").checked, consentAnuncios: document.getElementById("c-ads").checked,
+      maior18: document.getElementById("c-18").checked, versaoConsent: get("telas.contato.versao_consentimento"),
+      utm: utmSo, hp: document.getElementById("site").value, t0: estado.t0
+    };
+    var tsInput = document.querySelector("[name='cf-turnstile-response']"); if (tsInput) dados.turnstile = tsInput.value;
+    var flags = comBase({ consent_msg: dados.consentMensagens ? 1 : 0, consent_ads: dados.consentAnuncios ? 1 : 0 });
+    var envio = previa ? Promise.resolve({ ok: true, previa: true })
+      : fetch(C.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(dados), credentials: "omit" })
+          .then(function(r){ return r.json().catch(function(){ return {}; }); }).catch(function(){ return { ok: false }; });
+    window.__cnUltimoEnvio = previa ? dados : null;   // só para teste da prévia
+    envio.then(function(res){
+      if (res && res.ok && res.anoPessoal && !res.previa) {   // só com gravação real (o campo-isca também responde ok, sem anoPessoal); nunca na prévia
+        evento("Lead", flags, true);
+        if (window.lt) window.lt.track("Lead", flags);   // ao Traqueamento, sem nome, e-mail ou celular
+      }
+      mostrarResultado(ap);   // o resultado aparece mesmo se a gravação falhar: a pessoa não fica sem a cor
+    });
+  }
+
+  function mostrarResultado(ap){
+    estado.ap = ap;
+    var r = Q.resultados[String(ap)], areaRot = get("telas.p2.opcoes")[AREAS.indexOf(estado.area)];
+    document.documentElement.style.setProperty("--cor", r.hex);
+    var disco = document.getElementById("disco"); disco.setAttribute("aria-label", r.cor);
+    disco.style.boxShadow = r.contorno ? "inset 0 0 0 3px " + r.contorno + ", 0 14px 30px -14px rgba(0,0,0,.3)" : "";
+    document.getElementById("r-titulo").textContent = preencher(get("telas.resultado.titulo"), { cor: r.cor });
+    document.getElementById("r-numero").textContent = preencher(get("telas.resultado.numero"), { n: ap, ideia: r.ideia });
+    document.getElementById("r-frase").textContent = r.frase;
+    document.getElementById("r-area-rot").textContent = preencher(get("telas.resultado.rotulo_area"), { area: areaRot.toLowerCase() });
+    document.getElementById("r-area").textContent = r.areas[estado.area];
+    document.getElementById("r-oferta").textContent = Q.oferta_por_area[estado.area];
+    var b = document.getElementById("b-oferta");
+    if (C.checkoutGuia && /^https:\/\//.test(C.checkoutGuia)) {
+      var u = new URL(C.checkoutGuia);
+      // 05-measurement.md, 4.3: preserva as utm_* da visita; sem nenhuma, site/organico/cn-prev2027
+      var uu = {}; Object.keys(utmSo).forEach(function(k){ uu[k] = utmSo[k]; });
+      if (!Object.keys(uu).length) uu = { utm_source: "site", utm_medium: "organico", utm_campaign: "cn-prev2027" };
+      uu.utm_term = "cor-" + ap;   // decisão da Olivia (08/12): a cor vai em utm_term; utm_content do anúncio fica
+      Object.keys(uu).forEach(function(k){ u.searchParams.set(k, uu[k]); });
+      cnOrigem(u, uu, utm.fbclid, "cor-resultado", "cor");
+      b.href = u.toString();
+    } else { b.setAttribute("aria-disabled","true"); b.setAttribute("role","link"); b.addEventListener("click", function(e){ e.preventDefault(); }); }
+    b.addEventListener("click", function(){ evento("oferta_clicada", comBase({ ano_pessoal: ap, botao: "cor-resultado" })); });
+    evento("resultado_visto", comBase({ ano_pessoal: ap, area: estado.area }));
+    mostrar("t-resultado");
+  }
+})();
+</script>
+</body>
+</html>
