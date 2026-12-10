@@ -285,7 +285,7 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
   new URLSearchParams(location.search).forEach(function(v, k){ if (/^utm_[a-z_]+$/.test(k) && v) atuais[k] = v.slice(0, 200); else if (k === "fbclid" && v) atuais[k] = v.slice(0, 500); });
   try {
     if (Object.keys(atuais).length) sessionStorage.setItem(CHAVE, JSON.stringify(atuais));
-    else atuais = JSON.parse(sessionStorage.getItem(CHAVE) || "{}");
+    else atuais = JSON.parse(sessionStorage.getItem(CHAVE) || sessionStorage.getItem("cn_utm_cor") || "{}");   // veio do quiz pela marca: herda a origem do quiz
   } catch (e) {}
 
   // Contrato do Traqueamento: sck = utm_source|utm_medium|utm_campaign|utm_content (até 30, sem "_"), src = canal.
@@ -302,7 +302,7 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
   function linkCheckout(botao){
     var u = new URL(url), utm = {};
     Object.keys(atuais).forEach(function(k){ if (k.indexOf("utm_") === 0) utm[k] = atuais[k]; });
-    if (!Object.keys(utm).length) utm = { utm_source: "site", utm_medium: "organico", utm_campaign: "cn-prev2027" };   // visita sem UTM
+    if (!Object.keys(utm).length) utm = { utm_source: "site", utm_medium: "organico", utm_campaign: "cn-prev2027", utm_content: "direto", utm_term: "direto" };   // visita sem UTM
     Object.keys(utm).forEach(function(k){ u.searchParams.set(k, utm[k]); });
     cnOrigem(u, utm, atuais.fbclid, botao || "lp", "lp");
     return u.toString();
