@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Previsões 2027 · Ciclo Nove</title>
-<meta name="description" content="Descubra o seu Ano Pessoal em 1 minuto e receba o guia do seu ano, mês a mês, segundo a numerologia.">
+<meta name="description" content="Descubra de graça o seu Ano Pessoal e a palavra do seu 2027. Depois, leve o roteiro do ano: o que favorecer, o que evitar e uma linha para cada um dos 12 meses.">
 <meta property="og:title" content="Previsões 2027 · Ciclo Nove">
-<meta property="og:description" content="Descubra o seu Ano Pessoal em 1 minuto e receba o guia do seu ano, mês a mês, segundo a numerologia.">
+<meta property="og:description" content="Descubra de graça o seu Ano Pessoal e a palavra do seu 2027. Depois, leve o roteiro do ano: o que favorecer, o que evitar e uma linha para cada um dos 12 meses.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <link rel="canonical" href="https://ciclonove.com.br/">
@@ -29,11 +29,38 @@
    O link do checkout leva as utm_* da visita, src=lp, sck do botão e o fbclid (05-measurement.md, 4.2).
    Enquanto checkoutUrl estiver vazio, os botões ficam desligados e a
    página mostra "Prévia". Pixel da Meta só após o aceite; Traqueamento no head (05-measurement.md, adendo).
+   - whatsappNumero: número do WhatsApp de atendimento (app X1), só dígitos com DDI e DDD (ex.: 5511999999999).
+                  Enquanto for [NUMERO-WHATSAPP], o botão "Tirar dúvida no WhatsApp" (fim do FAQ) fica escondido.
+                  Pedido do dono (10/12/2026): WhatsApp é a 2ª porta, para dúvidas, sem disputar com a compra.
+                  No clique, o s.js põe "Cód. XXXXX" no fim da mensagem e registra Contact; a página registra
+                  whatsapp_click (sem dado pessoal na URL).
+   - whatsappTexto: mensagem pronta do botão do WhatsApp
+   - preco:       preço do guia em reais, número inteiro: 47 (decisão do dono em 18/12/2026; preço único).
+                  O checkoutUrl tem de cobrar o mesmo valor. Outro valor aqui mostra só "Pagamento único."
+   - parcelasMax: "em até Nx" no cartão, como está no painel da Kiwify. 0 = a página não fala de parcelas.
+   - calculadora: "quiz" (padrão) = quem chega sem número vai ao quiz /cor/, que libera o resultado em troca de
+                  nome, e-mail e celular (funil do dono: quiz → página → Kiwify). "pagina" = calculadora aqui mesmo,
+                  sem pedir contato. Quem chega do quiz (utm_term=cor-N) já vê o próprio resultado nos dois modos.
+   - bonusLembrete: true = a página anuncia o bônus "lembrete do mês" (9 lembretes de agenda, um por Ano Pessoal). Só publicar com true depois que os arquivos estiverem
+                  anexados ao produto na Kiwify. false = tudo o que fala do bônus some.
+   - bonusCalendario: true = anuncia o bônus "Calendário 2027 dos seus dias" (9 versões, uma por Ano Pessoal).
+   - bonusRitual: true = anuncia o bônus "Ritual de Virada" (para fazer entre 26/12 e 01/01). DESLIGAR em 01/01/2027.
+                  Cada bônus só pode ir ao ar com true depois que o arquivo existir e estiver anexado na Kiwify.
+   - autora:      nome que assina o guia (pseudônimo, dono em 18/12/2026). Vazio = a linha some.
    ===================================================================== */
 window.CICLO_NOVE = {
   checkoutUrl: "https://pay.kiwify.com.br/usG1gCv",
   pixelId: "1014109427913666",
-  emailSuporte: "contato@ciclonove.com.br"  // ativo desde 09/12/2026: Cloudflare Email Routing → singullarco@gmail.com (teste de chegada confirmado pelo dono)
+  emailSuporte: "contato@ciclonove.com.br",  // ativo desde 09/12/2026: Cloudflare Email Routing → singullarco@gmail.com (teste de chegada confirmado pelo dono)
+  whatsappNumero: "[NUMERO-WHATSAPP]",
+  whatsappTexto: "Oi, vi a página do guia Previsões 2027 do Ciclo Nove e tenho uma dúvida",
+  preco: 47,   // dono, 18/12/2026: "pode montar a página com 47". O checkoutUrl precisa cobrar R$ 47 antes de publicar.
+  parcelasMax: 8,
+  calculadora: "quiz",
+  bonusLembrete: true,
+  bonusCalendario: true,
+  bonusRitual: false,   // dono, 18/12/2026: o Ritual de Virada vira order bump de R$ 27 no checkout da Kiwify, não bônus
+  autora: "Carol Chagas"
 };
 </script>
 
@@ -71,11 +98,11 @@ strong{font-weight:700}
 .heroi{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start;padding:28px 0 80px;position:relative}
 .heroi h1{font-size:clamp(2.6rem,6vw,4.4rem);color:var(--papel)}
 .heroi h1 em{font-style:normal;color:var(--ouro-claro)}
-.lead{font-size:1.28rem;line-height:1.5;color:#f1eee8;max-width:34ch}
-.clima{color:#cfc9e6}
-.produto{font-size:1.02rem;color:#e9e5f5;margin:22px 0 14px}
+.lead{font-size:1.22rem;line-height:1.5;color:#f1eee8;max-width:40ch}
+.clima{color:#cfc9e6;margin:22px 0 0;max-width:560px}
+.produto{font-size:1.02rem;color:#e9e5f5;margin:0 0 14px}
 .produto strong{color:var(--papel)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:999px;background:var(--ouro-claro);color:var(--tinta);font:700 1.1rem/1.2 var(--sans);text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 26px -12px rgba(232,196,138,.7);transition:transform .15s,filter .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:999px;background:var(--ouro-claro);color:var(--tinta);font:700 1.1rem/1.2 var(--sans);text-align:center;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 26px -12px rgba(232,196,138,.7);transition:transform .15s,filter .15s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.04)}
 .btn[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.55);opacity:.8;transform:none}
 .claro .btn{box-shadow:0 10px 24px -14px rgba(31,27,58,.6)}
@@ -85,11 +112,26 @@ strong{font-weight:700}
 .claro .aviso-previa{color:var(--ouro)}
 
 /* faça a conta: logo abaixo do botão */
-.conta{margin-top:30px;background:#2a2550;border:1px solid #3a3466;border-radius:18px;padding:24px 26px 8px;max-width:560px}
+.conta{margin-top:22px;background:#2a2550;border:1px solid #3a3466;border-radius:18px;padding:24px 26px 8px;max-width:560px}
 .conta h2{font-size:1.65rem;color:var(--ouro-claro);margin-bottom:.4em}
 .conta p{color:#ece9f6;font-size:1.02rem}
 .conta .exemplo{font-variant-numeric:tabular-nums;background:#1f1b3a;border-radius:12px;padding:12px 14px;color:var(--papel)}
 .conta .exemplo strong{display:inline-grid;place-items:center;min-width:2em;height:2em;border-radius:50%;background:var(--ouro-claro);color:var(--tinta);margin-left:4px}
+.conta .campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;margin:0 0 14px;align-items:end}
+.conta label{display:block;font-size:.92rem;font-weight:700;color:#ece9f6}
+.conta input,.conta select{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 14px;border-radius:12px;border:1.5px solid #5a5390;background:#1f1b3a;color:var(--papel);font:400 1.1rem/1.2 var(--sans)}
+.conta input::placeholder{color:#8f89b3}
+.conta .btn{width:100%}
+.conta .sob-btn{font-size:.9rem;color:#cfc9e6;margin:10px 0 14px}
+.conta .erro{color:var(--ouro-claro);font-weight:700;font-size:.95rem}
+.conta .erro[hidden],.resultado[hidden],.conta form[hidden],.conta [hidden]{display:none}
+.conta .cor-quiz{font:700 .8rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ouro-claro);margin-bottom:12px}
+.resultado.direto{border-top:0;margin-top:0;padding-top:4px}
+.resultado{border-top:1px solid #3a3466;margin-top:6px;padding:20px 0 6px}
+.resultado .res-num{font-family:var(--serif);font-size:1.7rem;line-height:1.2;color:var(--papel);margin-bottom:.4em}
+.resultado .res-num strong{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:50%;background:var(--ouro-claro);color:var(--tinta);font-weight:400}
+.resultado .aviso-previa{margin-bottom:12px}
+.conta .como{font-size:.88rem;color:#cfc9e6;margin-top:14px}
 .capa{position:relative;justify-self:center;max-width:380px;width:100%}
 .capa img{border-radius:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);transform:rotate(2deg)}
 
@@ -101,10 +143,23 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
 .lista li{position:relative;padding:14px 16px 14px 50px;background:#fff;border:1px solid var(--linha);border-radius:14px;line-height:1.4}
 .lista li::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--lilas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231f1b3a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .destaque-9{background:var(--lilas);border-radius:14px;padding:16px 20px;margin:0}
+.bonus-bloco{margin-top:28px}
+.bonus-bloco h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.2;margin:0 0 14px}
+.bonus-bloco ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bonus-bloco li{padding:18px 20px;background:#fff;border:1.5px solid var(--ouro);border-radius:14px;line-height:1.45}
+.preco .leva li.bonus{color:var(--ouro-claro)}
+.problema p{font-size:1.12rem}
+.quem{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.quem h3{font:700 1.05rem/1.3 var(--sans);margin:0 0 12px}
+.quem ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.quem li{padding:14px 16px;background:#fff;border:1px solid var(--linha);border-radius:14px;line-height:1.45}
+.quem .nao li{background:transparent}
 
 /* prévia de páginas */
 .paginas{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .paginas li{margin:0}
+.paginas figure{margin:0}
+.paginas figcaption{margin-top:12px;font-size:.95rem;line-height:1.4;color:var(--tinta2)}
 .paginas img{border-radius:8px;box-shadow:0 24px 44px -26px rgba(31,27,58,.55),0 0 0 1px var(--linha);background:#fff}
 
 /* guardar */
@@ -116,7 +171,17 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
 .preco h2{color:var(--papel)}
 .preco .valor{font-family:var(--serif);font-size:clamp(4rem,10vw,6rem);line-height:1;color:var(--ouro-claro);margin:0 0 .15em}
 .preco p{color:#e9e5f5}
+.preco .leva{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.preco .leva li{position:relative;padding-left:26px;color:#e9e5f5;line-height:1.4}
+.preco .leva li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--ouro-claro)}
+.preco .linha-preco{font-weight:700;color:var(--papel)}
+.preco .autora{font-size:.9rem;color:#cfc9e6;margin:18px 0 0}
 .preco .garantia{font-size:.88rem;color:#cfc9e6;margin:10px 0 0}
+.selo{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:26px;padding:24px 26px;background:var(--lilas);border-radius:20px}
+.selo .num{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--tinta);color:var(--ouro-claro);font-family:var(--serif);font-size:2rem;line-height:1;text-align:center}
+.selo .num small{display:block;font:700 .62rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.selo h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .3em}
+.selo p{margin:0}
 .preco .aviso-previa{color:var(--ouro-claro)}
 .preco .btn{margin-top:6px}
 
@@ -128,9 +193,15 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
 .faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
 .faq details p{margin:0 0 20px;color:var(--tinta2)}
 .faq details p.miudo{font-size:.9rem}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:28px;padding:10px 24px;border-radius:999px;border:1.5px solid var(--tinta2);color:var(--tinta);font:700 1rem/1.2 var(--sans);text-decoration:none;background:transparent}
+.btn-sec[hidden]{display:none}
+.btn-sec:hover{border-color:var(--ouro);color:var(--ouro)}
 
 /* final */
-.final{text-align:center;padding:10px 0 84px}
+.fecho{text-align:center}
+.fecho p{font-size:1.15rem;max-width:44ch;margin-inline:auto}
+.fecho .btn{margin-top:10px}
+.fecho .sob-btn{font-size:.92rem;color:var(--tinta2);margin:14px auto 0}
 
 footer{background:var(--papel2);border-top:1px solid var(--linha);padding:36px 0 46px;font-size:.92rem;color:var(--tinta2)}
 footer .aviso{max-width:70ch}
@@ -152,6 +223,9 @@ footer .ident{margin:18px 0 0;color:var(--tinta)}
   .heroi{grid-template-columns:1fr;gap:34px;padding:10px 0 56px}
   .capa{max-width:250px;order:3}
   .lista{grid-template-columns:1fr}
+  .quem{grid-template-columns:1fr}
+  .conta .campos{grid-template-columns:1fr 1.4fr}
+  .selo{grid-template-columns:1fr;text-align:center;justify-items:center}
   .paginas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 20px 18px;margin-inline:-20px;-webkit-overflow-scrolling:touch}
   .paginas li{flex:0 0 78%;scroll-snap-align:center}
   .preco{grid-template-columns:1fr;gap:10px;padding-top:36px}
@@ -159,6 +233,49 @@ footer .ident{margin:18px 0 0;color:var(--tinta)}
   .btn{width:100%}
   .conta{padding:20px 18px 4px}
   .previa .faixa-previa{right:10px;bottom:10px}
+}
+/* diagramação 18/12: letra maior e colunas cheias no computador; faixas escuras; barra de compra; WhatsApp flutuante */
+.duas h2{margin-bottom:.6em}
+.problema p{font-size:1.15rem;line-height:1.55}
+.cta-meio{text-align:center;margin:36px 0 0}
+.cta-meio + .aviso-previa{text-align:center}
+.banda{background:var(--tinta);color:var(--papel);padding:72px 0;text-align:center;position:relative;overflow:hidden}
+.banda h2{color:var(--ouro-claro)}
+.banda p{font-size:1.18rem;line-height:1.5;color:#ece9f6;max-width:46ch;margin-inline:auto}
+.banda .btn{margin-top:14px}
+.banda .aviso-previa{color:var(--ouro-claro)}
+.fecho h2{max-width:18ch;margin-inline:auto}
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;justify-content:center;gap:22px;padding:10px 16px;background:var(--tinta);color:var(--papel);border-top:1px solid #3a3466;box-shadow:0 -10px 26px -14px rgba(0,0,0,.6)}
+.barra-compra[hidden]{display:none}
+.barra-compra p{margin:0;font-size:.95rem;line-height:1.3}
+.barra-compra .btn{width:auto;min-height:46px;padding:10px 24px;font-size:1rem;box-shadow:none;flex:none}
+body.com-barra{padding-bottom:68px}
+.whats-flut{position:fixed;right:14px;bottom:14px;z-index:26;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 12px;border-radius:999px;background:#0f7a40;color:#fff;font:700 .95rem/1 var(--sans);text-decoration:none;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
+.whats-flut[hidden]{display:none}
+.whats-flut svg{width:28px;height:28px;flex:none}
+body.com-barra .whats-flut{bottom:80px}
+@media (min-width:861px){
+  body{font-size:20px}
+  h2{font-size:clamp(2.2rem,3.5vw,3.1rem)}
+  .lead{font-size:1.2rem}
+  .conta p,.conta .resultado p{font-size:.95rem}
+  .duas{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+  .duas > :first-child{position:sticky;top:28px}
+  .duas h2{margin:0}
+  .problema p{font-size:1.25rem}
+  .lista{gap:16px 28px}
+  .lista li{padding:20px 22px 20px 56px}
+  .banda{padding:100px 0}
+  .banda p{font-size:1.3rem}
+  .fecho p{font-size:1.3rem}
+  .faq summary{font-size:1.15rem;padding-top:24px;padding-bottom:24px}
+}
+@media (max-width:860px){
+  .barra-compra{gap:12px;padding:8px 12px}
+  .barra-compra p{font-size:.8rem}
+  .barra-compra .btn{padding:10px 16px;font-size:.95rem}
+  .whats-flut span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .whats-flut{padding:0 12px}
 }
 footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weight:700;color:var(--tinta);text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}footer .medicao p{margin:8px 0 0;max-width:70ch}
 </style>
@@ -169,25 +286,52 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
 <body>
 <p class="faixa-previa" role="note">Prévia · checkout ainda não configurado</p>
 
-<header class="topo">
+<header class="topo" data-secao="topo">
   <div class="wrap barra">
     <a class="marca" href="#" aria-label="Ciclo Nove"><svg viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13.00" cy="3.00" r="1.80" fill="#cfc9e6"/><circle cx="19.43" cy="5.34" r="1.80" fill="#cfc9e6"/><circle cx="22.85" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="21.66" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="16.42" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="9.58" cy="22.40" r="1.80" fill="#cfc9e6"/><circle cx="4.34" cy="18.00" r="1.80" fill="#cfc9e6"/><circle cx="3.15" cy="11.26" r="1.80" fill="#cfc9e6"/><circle cx="6.57" cy="5.34" r="2.43" fill="#e8c48a"/></svg><span>Ciclo Nove</span></a>
   </div>
   <div class="wrap heroi">
     <div>
-      <h1>Qual é o seu número em <em>2027</em>?</h1>
-      <p class="lead">Descubra o seu Ano Pessoal em 1 minuto e receba o guia do seu ano, mês a mês, segundo a numerologia.</p>
-      <p class="clima">2027 é um Ano Universal 2, o número da parceria. O seu Ano Pessoal pode ser outro: descubra qual.</p>
       <p class="produto"><strong>Previsões 2027</strong> · guia em PDF</p>
-      <a class="btn" data-checkout data-sck="lp-topo">Quero meu guia 2027</a>
-      <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
-
-      <section class="conta" aria-labelledby="t-conta">
-        <h2 id="t-conta">Faça a conta</h2>
-        <p>Some os algarismos do dia e do mês do seu aniversário com os de 2027. Reduza até sobrar um número de 1 a 9.</p>
-        <p class="exemplo">Quem nasceu em 15/08: 1+5+0+8+2+0+2+7 = 25, e 2+5 = <strong>7</strong>.</p>
-        <p>Esse é o Ano Pessoal. O guia mostra o que a numerologia associa a ele.</p>
+      <h1>Qual é o seu número em <em>2027</em>?</h1>
+      <p class="lead">Descubra agora, de graça, o seu Ano Pessoal e a palavra que resume o seu 2027. Depois, leve o roteiro do ano inteiro: o que favorecer, o que evitar e uma linha do que fazer em cada um dos 12 meses.</p>
+      <section class="conta" id="calc" aria-labelledby="t-conta">
+        <h2 id="t-conta">Descubra o seu número</h2>
+        <div id="c-quiz">
+          <p>Duas perguntas e você vê a cor que a Ciclo Nove dá ao seu Ano Pessoal e o que a numerologia indica para ele.</p>
+          <a class="btn" href="/cor/" data-quiz>Descobrir o meu número</a>
+          <p class="sob-btn">É grátis; para ver o resultado, você informa nome, e-mail e celular.</p>
+        </div>
+        <form id="calc-form" novalidate hidden>
+          <div class="campos">
+            <label>Dia do aniversário
+              <input id="c-dia" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="15">
+            </label>
+            <label>Mês do aniversário
+              <select id="c-mes">
+                <option value="">Escolha</option>
+                <option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
+                <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option>
+                <option value="7">Julho</option><option value="8">Agosto</option><option value="9">Setembro</option>
+                <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn" type="submit">Ver o meu número</button>
+          <p class="sob-btn">Grátis. Só o dia e o mês do aniversário. Não pedimos nome nem e-mail.</p>
+          <p class="erro" id="c-erro" role="alert" hidden></p>
+        </form>
+        <div class="resultado" id="c-res" aria-live="polite" hidden>
+          <p class="cor-quiz" id="r-cor" hidden></p>
+          <p class="res-num">O seu Ano Pessoal em 2027 é <strong id="r-n"></strong></p>
+          <p>A palavra do seu ano é <strong id="r-palavra"></strong>, e o seu capítulo no guia se chama <strong id="r-titulo"></strong>. Ele traz 4 atitudes para favorecer, 3 armadilhas para evitar e o que fazer em cada um dos seus 12 meses.</p>
+          <p class="exemplo" id="r-conta"></p>
+          <a class="btn" data-checkout data-sck="lp-calc">Quero o meu capítulo completo</a>
+          <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
+        </div>
+        <p class="como">A conta: some os algarismos do dia e do mês com os de 2027 e reduza até um número de 1 a 9. Quem nasceu em 15/08: 1+5+0+8+2+0+2+7 = 25, e 2+5 = 7. O ano de nascimento não entra.</p>
       </section>
+      <p class="clima">Para todo mundo, 2027 é um Ano Universal 2, o número da parceria. O seu Ano Pessoal é outro clima dentro dele.</p>
     </div>
     <div class="capa">
       <img src="/assets/guia-capa.jpg" width="900" height="1273" alt="Capa do guia em PDF: Previsões 2027, O seu Ano Pessoal na numerologia, mês a mês, Ciclo Nove.">
@@ -196,79 +340,170 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
 </header>
 
 <main>
-  <section class="claro" aria-labelledby="t-vem">
+  <section class="claro problema" data-secao="problema" aria-labelledby="t-problema">
+    <div class="wrap duas">
+      <h2 id="t-problema">Saber o número é o começo. O difícil é março.</h2>
+      <div>
+      <p>Todo ano começa com lista de metas. Em março, a lista ficou na gaveta, e não por falta de vontade: faltou saber o que fazer em cada mês e lembrar disso depois de janeiro.</p>
+      <p>O Previsões 2027 transforma o seu número num roteiro do ano: uma palavra para orientar as escolhas, o que favorecer e o que evitar, e uma linha para abrir no dia 1 de cada mês. Ele não decide por você nem diz o que vai acontecer. Ele dá uma direção para pensar e um lugar para escrever o próximo passo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro" data-secao="guia" aria-labelledby="t-vem">
     <div class="wrap">
-      <h2 id="t-vem">O que vem no guia</h2>
+      <h2 id="t-vem">O que vem no guia, número por número</h2>
       <ul class="lista">
-        <li>O tema e a palavra do seu ano</li>
-        <li>O que favorecer e o que evitar</li>
-        <li>Amor e relações, trabalho e dinheiro, bem-estar</li>
-        <li>Os seus 12 meses, um a um</li>
-        <li>O clima coletivo de 2027, um Ano Universal 2</li>
-        <li>Planner por trimestre, para escrever as suas intenções</li>
+        <li><strong>A palavra e o tema do seu 2027.</strong> Cada capítulo abre com uma palavra que resume o ano. No Ano Pessoal 4, por exemplo: ESTRUTURA, “O ano de organizar a base”.</li>
+        <li><strong>4 atitudes para favorecer e 3 armadilhas para evitar</strong>, escritas para o seu número. É a parte para reler quando bater a dúvida.</li>
+        <li><strong>Um conselho prático para cada área:</strong> Amor e relações, Trabalho e dinheiro, Bem-estar. Exemplo do Ano Pessoal 7: “Antes de gastar alto, durma uma noite.”</li>
+        <li><strong>Os seus 12 meses, um a um.</strong> Cada mês tem um verbo e uma linha do que fazer. Abra no dia 1, leia uma linha, siga o mês.</li>
+        <li><strong>O clima de 2027 para todo mundo:</strong> o Ano Universal 2, da parceria, e como ele combina com o seu número.</li>
+        <li><strong>Planner por trimestre.</strong> Uma intenção, o primeiro passo com data e uma linha chamada “Uma conversa que não vou adiar”. É onde a leitura vira escolha.</li>
+        <li><strong>A tabela “Seu mês pessoal”,</strong> com o número e o verbo de cada mês para os 9 Anos Pessoais.</li>
       </ul>
-      <p class="destaque-9">Os 9 números estão no mesmo arquivo. Dá para ler o seu e o de quem divide a vida com você.</p>
+      <p class="destaque-9"><strong>Um arquivo, a casa inteira.</strong> Os 9 números vêm no mesmo PDF. Com o dia e o mês do aniversário, você lê o ano do seu par, dos seus filhos, dos seus pais e dos amigos. Uma compra serve para todos.</p>
+      <div class="bonus-bloco" data-bonus-bloco>
+        <h3>Bônus que vêm junto com o guia</h3>
+        <ul>
+          <li data-se-calendario><strong>Calendário 2027 dos seus dias.</strong> Uma página por mês, com o número de cada dia para o seu Ano Pessoal e o verbo que a numerologia associa a ele. Serve para escolher a data de uma conversa, de um começo ou de um encerramento.</li>
+          <li data-se-bonus><strong>Lembrete do mês.</strong> Um arquivo para a agenda do celular. Você adiciona uma vez e, no dia 1 de cada mês de 2027, a linha daquele mês aparece na sua agenda. É o que falta para o plano passar de março.</li>
+          <li data-se-ritual><strong>Ritual de Virada.</strong> Quatro passos de papel e caneta para fazer entre 26/12 e 01/01: o que fechar em 2026, o que levar e a primeira ação de janeiro conforme o seu número. Só entra na oferta até a virada do ano.</li>
+        </ul>
+      </div>
+      <p class="cta-meio"><a class="btn" data-checkout data-sck="lp-meio">Quero o meu roteiro de 2027</a></p>
+      <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
     </div>
   </section>
 
-  <section class="claro" aria-labelledby="t-dentro">
+  <section class="claro" data-secao="por-dentro" aria-labelledby="t-dentro">
     <div class="wrap">
-      <h2 id="t-dentro">Veja por dentro</h2>
+      <h2 id="t-dentro">Veja por dentro, antes de comprar</h2>
       <ul class="paginas">
-        <li><img src="/assets/guia-pagina-a-conta.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: Calcule o seu Ano Pessoal, com a regra da conta, três exemplos em tabela e um espaço para fazer a sua."></li>
-        <li><img src="/assets/guia-pagina-capitulo-1.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: abertura do capítulo Ano Pessoal 1, O ano de começar, com a palavra do ano, o que favorecer e evitar, amor e relações, trabalho e dinheiro e bem-estar."></li>
-        <li><img src="/assets/guia-pagina-12-meses.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: Seus 12 meses no Ano Pessoal 1, uma linha para cada mês de janeiro a dezembro."></li>
+        <li><figure><img src="/assets/guia-pagina-a-conta.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: Calcule o seu Ano Pessoal, com a regra da conta, três exemplos em tabela e um espaço para fazer a sua."><figcaption>A conta, com exemplos e um espaço para fazer a sua.</figcaption></figure></li>
+        <li><figure><img src="/assets/guia-pagina-capitulo-1.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: abertura do capítulo Ano Pessoal 1, O ano de começar, com a palavra do ano, o que favorecer e evitar, amor e relações, trabalho e dinheiro e bem-estar."><figcaption>A abertura de um capítulo (aqui, o do Ano Pessoal 1): a palavra do ano, o que favorecer e evitar, e as três áreas.</figcaption></figure></li>
+        <li><figure><img src="/assets/guia-pagina-12-meses.jpg" width="900" height="1273" loading="lazy" alt="Página do guia: Seus 12 meses no Ano Pessoal 1, uma linha para cada mês de janeiro a dezembro."><figcaption>Os 12 meses: uma linha para cada um, de janeiro a dezembro.</figcaption></figure></li>
       </ul>
     </div>
   </section>
 
-  <section class="claro guardar" aria-labelledby="t-guardar">
-    <div class="estreito">
-      <h2 id="t-guardar">Para guardar e voltar</h2>
-      <p>Dezembro é bom para ler o ano inteiro. Depois, a cada mês, basta abrir a linha dele.</p>
-    </div>
-  </section>
-
-  <section class="claro" id="preco" aria-labelledby="t-preco">
+  <section class="claro" data-secao="para-quem" aria-labelledby="t-quem">
     <div class="wrap">
-      <div class="preco">
+      <h2 id="t-quem">Para quem é</h2>
+      <div class="quem">
         <div>
-          <h2 id="t-preco">Previsões 2027</h2>
-          <p class="valor">R$ 37</p>
+          <h3>É para você se…</h3>
+          <ul>
+            <li>…quer entrar em 2027 com uma direção e não só com uma lista de desejos.</li>
+            <li>…gosta de numerologia como ferramenta de autoconhecimento e quer algo prático para consultar mês a mês.</li>
+            <li>…quer ler também o ano de quem divide a vida com você.</li>
+          </ul>
         </div>
-        <div>
-          <p>Pagamento único, com Pix ou cartão. O PDF é entregue pela Kiwify, com acesso enviado ao e-mail informado na compra, assim que o pagamento é aprovado.</p>
-          <a class="btn" data-checkout data-sck="lp-final">Quero meu guia 2027</a>
-          <p class="garantia">Garantia de 7 dias: seu dinheiro de volta</p>
-          <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
+        <div class="nao">
+          <h3>Não é para você se…</h3>
+          <ul>
+            <li>…quer uma leitura feita só para você, com o seu nome: o guia é por número, o mesmo para quem tem aquele número.</li>
+            <li>…espera saber o que vai acontecer: o guia fala de tendências simbólicas, para refletir e planejar.</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="claro faq" aria-labelledby="t-faq">
-    <div class="estreito">
+  <section class="banda" data-secao="virada" aria-labelledby="t-guardar">
+    <div class="wrap">
+      <h2 id="t-guardar">2027 começa em 01/01</h2>
+      <p>O melhor momento para ler o ano inteiro é antes de ele começar. Leia o seu capítulo agora, escolha a intenção do primeiro trimestre no planner e, a partir de janeiro, abra só a linha do mês.</p>
+      <p data-se-ritual>O Ritual de Virada, que vem de bônus, é para esta semana: ele sai da oferta em 01/01.</p>
+      <a class="btn" data-checkout data-sck="lp-virada">Quero ler o meu ano antes da virada</a>
+      <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
+    </div>
+  </section>
+
+  <section class="claro" id="preco" data-secao="oferta" aria-labelledby="t-preco">
+    <div class="wrap">
+      <div class="preco">
+        <div>
+          <h2 id="t-preco">Tudo o que você leva no Previsões 2027</h2>
+          <ul class="leva">
+            <li>O seu capítulo de 2027: palavra do ano, 4 atitudes para favorecer e 3 armadilhas para evitar</li>
+            <li>Três conselhos práticos: Amor e relações, Trabalho e dinheiro, Bem-estar</li>
+            <li>Os seus 12 meses, com verbo e uma linha do que fazer</li>
+            <li>O clima de 2027, Ano Universal 2</li>
+            <li>A tabela “Seu mês pessoal”</li>
+            <li>Planner dos 4 trimestres</li>
+            <li>Os 9 números no mesmo arquivo, para a casa inteira</li>
+            <li class="bonus" data-se-calendario><strong>Bônus:</strong> Calendário 2027 dos seus dias, com o número e o verbo de cada dia para o seu Ano Pessoal</li>
+            <li class="bonus" data-se-bonus><strong>Bônus:</strong> o lembrete do mês na agenda do celular, com a linha de cada mês de 2027 no dia 1</li>
+            <li class="bonus" data-se-ritual><strong>Bônus:</strong> Ritual de Virada, para fazer entre 26/12 e 01/01</li>
+          </ul>
+          <p class="autora" data-se-autora>Texto de <span data-campo="autora">Carol Chagas</span> · Ciclo Nove</p>
+        </div>
+        <div>
+          <p class="valor" data-preco>R$ 47</p>
+          <p class="linha-preco" data-preco-linha>Pagamento único. Menos de R$ 4 por mês do ano, ou pouco mais de R$ 5 por número, já que os 9 vêm no arquivo.</p>
+          <p>Pix ou cartão<span data-se-parcela> em até <span data-parcelas>8x</span> (a parcela aparece no checkout, com os juros da Kiwify)</span>. O acesso chega no e-mail informado na compra em até 5 minutos depois que o pagamento é aprovado.</p>
+          <a class="btn" data-checkout data-sck="lp-final">Quero o meu roteiro de 2027</a>
+          <p class="garantia">Garantia de 7 dias: seu dinheiro de volta</p>
+          <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
+        </div>
+      </div>
+      <div class="selo">
+        <p class="num" aria-hidden="true">7<small>dias</small></p>
+        <div>
+          <h3>Leia o seu capítulo e decida</h3>
+          <p>Você tem 7 dias. Se o guia não servir para você, peça o reembolso pela Kiwify ou pelo e-mail de suporte e receba os <span data-preco>R$ 47</span> de volta, sem precisar explicar o motivo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro faq" data-secao="perguntas" aria-labelledby="t-faq">
+    <div class="wrap duas">
       <h2 id="t-faq">Antes de comprar</h2>
-      <details><summary>Preciso informar nome ou data de nascimento?</summary><p>Não para ler o guia. A conta é sua, e o guia traz os 9 números.</p></details>
-      <details><summary>É uma leitura feita só para mim?</summary><p>Não. É um guia por número de Ano Pessoal, o mesmo para quem tem aquele número.</p></details>
-      <details><summary>Não acho isso de graça?</summary><p>O número você calcula de graça, aqui em cima. O guia reúne o ano e os 12 meses de cada número, para guardar.</p></details>
+      <div>
+      <details><summary>Como recebo o guia?</summary><p>Pela Kiwify, no e-mail que você informar na compra, em até 5 minutos depois que o pagamento é aprovado. É um PDF: dá para ler no celular, no computador ou imprimir.</p></details>
+      <details data-se-parcela><summary>Posso parcelar?</summary><p>Sim, no cartão, em até <span data-parcelas>8x</span>. O valor da parcela aparece no checkout, com os juros da Kiwify. No Pix, é à vista.</p></details>
+      <details data-se-bonus><summary>Como funciona o lembrete do mês?</summary><p>Na área de membros do guia há um lembrete para cada Ano Pessoal, com o passo a passo. Você adiciona o do seu número à agenda do celular uma vez. A partir daí, o dia 1 de cada mês de 2027 aparece na sua agenda com a linha daquele mês. Funciona nas agendas que aceitam arquivo .ics, como a do iPhone e o Google Agenda. Não precisa instalar aplicativo.</p></details>
+      <details><summary>Serve para a família?</summary><p>Sim. Os 9 números estão no mesmo arquivo. Com o dia e o mês do aniversário de cada pessoa, você lê o ano dela.</p></details>
+      <details><summary>Preciso informar nome ou data de nascimento?</summary><p>Para ler o guia, não. A conta é sua, feita com o dia e o mês, e o guia traz os 9 números. Na compra, a Kiwify pede os dados do pagamento e o e-mail para enviar o acesso.</p></details>
+      <details><summary>Tem muito conteúdo de numerologia de graça na internet. Por que pagar?</summary><p>O número e a palavra do ano você descobre de graça, aqui em cima. O que o guia acrescenta é o roteiro: o que favorecer e evitar, os 12 meses com uma linha cada, o planner por trimestre e os 9 números num arquivo só, organizado para abrir no dia 1 de cada mês.</p></details>
+      <details><summary>É uma leitura feita só para mim?</summary><p>Não. É um guia por número de Ano Pessoal, o mesmo para quem tem aquele número. Se quiser uma leitura com o seu nome completo e a data inteira, existe o Mapa 2027 Personalizado, apresentado no final do guia.</p></details>
       <details><summary>O ano começa no meu aniversário?</summary><p>O guia usa o ano civil, de 01/01 a 31/12/2027. Há quem conte de aniversário a aniversário.</p></details>
-      <details><summary>O guia diz o que vai acontecer?</summary><p>Não. Ele fala de tendências simbólicas, para refletir e planejar.</p></details>
-      <details><summary>Como funciona a garantia de 7 dias?</summary><p class="miudo">Em até 7 dias depois da compra, sem precisar explicar, peça o reembolso pela Kiwify ou pelo e-mail de suporte e receba os R$ 37 de volta.</p></details>
+      <details><summary>O guia diz o que vai acontecer?</summary><p>Não. Ele fala de tendências simbólicas, para refletir e planejar. Funciona como uma bússola: aponta uma direção para pensar, e o caminho continua sendo seu.</p></details>
+      <details><summary>Como funciona a garantia de 7 dias?</summary><p class="miudo">Em até 7 dias depois da compra, sem precisar explicar, peça o reembolso pela Kiwify ou pelo e-mail de suporte e receba os <span data-preco>R$ 47</span> de volta.</p></details>
+      <a class="btn-sec" data-whats="wa-lp-faq" target="_blank" rel="noopener" hidden>Tirar dúvida no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="claro fecho" data-secao="fecho" aria-labelledby="t-fecho">
+    <div class="estreito">
+      <h2 id="t-fecho">Você tem um número, uma palavra e doze meses.</h2>
+      <p>Falta o roteiro. Leia o seu capítulo antes de 01/01 e entre em 2027 sabendo o que favorecer, o que evitar e o que fazer em cada mês.</p>
+      <a class="btn" data-checkout data-sck="lp-fecho">Quero o meu roteiro de 2027</a>
+      <p class="aviso-previa">Prévia: o botão será ligado quando o link do checkout existir.</p>
+      <p class="sob-btn"><span data-preco>R$ 47</span> · Pix<span data-se-parcela> ou até <span data-parcelas>8x</span></span> · acesso em até 5 minutos · 7 dias de garantia</p>
     </div>
   </section>
 
 </main>
 
-<footer>
+<footer data-secao="rodape">
   <div class="wrap">
-    <p class="aviso">A numerologia é uma ferramenta de autoconhecimento e reflexão, sem base científica, e não substitui orientação médica, psicológica, financeira ou jurídica.</p>
+    <p class="aviso">A numerologia é uma ferramenta de autoconhecimento e reflexão. Nada aqui é certeza sobre o futuro nem substitui orientação médica, psicológica, financeira ou jurídica.</p>
     <p class="ident">Ciclo Nove · vendido por Singullar Tecnologia Ltda · CNPJ 30.536.573/0001-03 · Rua Carlos Sampaio, 331, cj. 41, São Paulo/SP, CEP 01333-000 · suporte: <span data-campo="emailSuporte">contato@ciclonove.com.br</span></p>
     <details class="medicao"><summary>Aviso de privacidade da medição</summary>
-      <p><strong>Medição das visitas.</strong> A Singullar Tecnologia Ltda, vendedora da Ciclo Nove, registra as visitas, o botão em que você clicou, a origem do clique (de qual anúncio ou link você veio) e a origem da compra, com uma ferramenta própria. Isso fica ligado a um código aleatório guardado no seu navegador, que também vai no link de pagamento da Kiwify, para ligar a compra à visita. Essa medição começa ao abrir a página, antes da sua escolha sobre cookies. Ela não recebe o seu nome, e-mail ou celular informados no quiz. Só se você aceitar os cookies de anúncios entram também os identificadores de clique da Meta (fbclid, fbp e fbc) e o Pixel da Meta. Para pedir exclusão dos dados da medição, escreva para <span data-campo="emailSuporte">contato@ciclonove.com.br</span>; a exclusão é feita em até 15 dias. Os dados da medição ficam em um computador da Singullar, com acesso pela Cloudflare. O IP e o navegador, na forma original, são apagados depois de 7 dias, na limpeza seguinte do sistema.</p>
+      <p><strong>Medição das visitas.</strong> A Singullar Tecnologia Ltda, vendedora da Ciclo Nove, registra as visitas, o botão em que você clicou, até que parte da página você chegou, a origem do clique (de qual anúncio ou link você veio) e a origem da compra, com uma ferramenta própria. Isso fica ligado a um código aleatório guardado no seu navegador, que também vai no link de pagamento da Kiwify, para ligar a compra à visita. Essa medição começa ao abrir a página, antes da sua escolha sobre cookies. Ela não recebe o seu nome, e-mail ou celular informados no quiz. Se você usar o botão "Tirar dúvida no WhatsApp", a mensagem já vem com um código (Cód.) que liga a conversa, e o seu número de WhatsApp, a essa visita, para sabermos de qual página e anúncio ela veio. Você pode apagar o código antes de enviar. Só se você aceitar os cookies de anúncios entram também os identificadores de clique da Meta (fbclid, fbp e fbc) e o Pixel da Meta. Para pedir exclusão dos dados da medição, escreva para <span data-campo="emailSuporte">contato@ciclonove.com.br</span>; a exclusão é feita em até 15 dias. Os dados da medição ficam em um computador da Singullar, com acesso pela Cloudflare. O IP e o navegador, na forma original, são apagados depois de 7 dias, na limpeza seguinte do sistema.</p>
     </details>
   </div>
 </footer>
+
+<div class="barra-compra" id="barra-compra" hidden>
+  <p><strong>Previsões 2027</strong> · <span data-preco>R$ 47</span> · 7 dias de garantia</p>
+  <a class="btn" data-checkout data-sck="lp-barra">Quero o meu roteiro</a>
+</div>
+<a class="whats-flut" data-whats="wa-lp-flutuante" target="_blank" rel="noopener" aria-label="Tirar dúvida no WhatsApp" hidden><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6.1-1.6A12 12 0 1 0 16 4zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.6 1 1-3.5-.3-.4A9.8 9.8 0 1 1 16 25.800zm5.400-7.300c-.3-.1-1.800-.900-2-1s-.5-.100-.700.200-.800 1-1 1.200-.400.200-.700.100a8 8 0 0 1-2.400-1.500 9 9 0 0 1-1.600-2c-.200-.300 0-.500.100-.600l.500-.500.300-.500v-.500l-.900-2.200c-.200-.600-.500-.500-.700-.500h-.600c-.200 0-.500.100-.800.400a3.400 3.400 0 0 0-1 2.500c0 1.500 1 2.900 1.200 3.100s2.100 3.200 5.100 4.500c.700.300 1.300.500 1.700.600.700.200 1.400.200 1.900.100.600-.100 1.800-.700 2-1.400s.300-1.300.200-1.400-.300-.200-.600-.400z"/></svg><span>Dúvida? WhatsApp</span></a>
 
 <div class="cookies" id="cookies" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
   <p>Medimos as visitas e de onde vêm as compras com uma ferramenta da Singullar Tecnologia Ltda, que vende a Ciclo Nove. Ela guarda um código aleatório neste navegador, sem cookies de anúncios. Os cookies de anúncios da Meta só entram se você aceitar. A página funciona do mesmo jeito sem eles, e a sua escolha vale também para o quiz.</p>
@@ -281,6 +516,58 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
   var url = (C.checkoutUrl || "").trim();
   var ok = /^https:\/\/\S+$/.test(url);
 
+  // Preço, parcelas e autoria: um lugar só (window.CICLO_NOVE). O HTML já traz o texto de R$ 47.
+  var PRECO = parseInt(C.preco, 10); if (!(PRECO > 0)) PRECO = 47;
+  var LINHAS = {
+    47: "Pagamento único. Menos de R$ 4 por mês do ano, ou pouco mais de R$ 5 por número, já que os 9 vêm no arquivo."
+  };
+  document.querySelectorAll("[data-preco]").forEach(function(e){ e.textContent = "R$ " + PRECO; });
+  document.querySelectorAll("[data-preco-linha]").forEach(function(e){ e.textContent = LINHAS[PRECO] || "Pagamento único."; });
+  var PARC = parseInt(C.parcelasMax, 10);
+  if (PARC > 1) document.querySelectorAll("[data-parcelas]").forEach(function(e){ e.textContent = PARC + "x"; });
+  else document.querySelectorAll("[data-se-parcela]").forEach(function(e){ e.remove(); });
+  if (C.bonusLembrete !== true) document.querySelectorAll("[data-se-bonus]").forEach(function(e){ e.remove(); });
+  if (C.bonusCalendario !== true) document.querySelectorAll("[data-se-calendario]").forEach(function(e){ e.remove(); });
+  if (C.bonusRitual !== true) document.querySelectorAll("[data-se-ritual]").forEach(function(e){ e.remove(); });
+  document.querySelectorAll("[data-bonus-bloco]").forEach(function(b){ if (!b.querySelector("li")) b.remove(); });
+  var AUT = String(C.autora || "").trim();
+  if (AUT) document.querySelectorAll('[data-campo="autora"]').forEach(function(e){ e.textContent = AUT; });
+  else document.querySelectorAll("[data-se-autora]").forEach(function(e){ e.remove(); });
+
+  // Calculadora do Ano Pessoal: roda só no navegador. Nada é guardado nem enviado (nem ao Traqueamento).
+  var ANOS = {
+    1: ["INÍCIO", "O ano de começar"], 2: ["PARCERIA", "O ano de construir junto"], 3: ["EXPRESSÃO", "O ano de aparecer"],
+    4: ["ESTRUTURA", "O ano de organizar a base"], 5: ["MOVIMENTO", "O ano de mudar de ar"], 6: ["RESPONSABILIDADE", "O ano de cuidar"],
+    7: ["REFLEXÃO", "O ano de olhar para dentro"], 8: ["REALIZAÇÃO", "O ano de assumir o comando"], 9: ["CONCLUSÃO", "O ano de fechar o ciclo"]
+  };
+  var DIAS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function anoPessoal(dia, mes){   // devolve { n, conta } ou null se a data não existe
+    if (!(mes >= 1 && mes <= 12) || !(dia >= 1 && dia <= DIAS[mes - 1])) return null;
+    var alg = (("0" + dia).slice(-2) + ("0" + mes).slice(-2) + "2027").split("");
+    var soma = alg.reduce(function(a, d){ return a + (+d); }, 0), conta = alg.join("+") + " = " + soma;
+    while (soma > 9) { alg = String(soma).split(""); soma = alg.reduce(function(a, d){ return a + (+d); }, 0); conta += ", e " + alg.join("+") + " = " + soma; }
+    return { n: soma, conta: conta + "." };
+  }
+  window.cnAnoPessoal = anoPessoal;
+  function mostrarAno(n, conta){
+    document.getElementById("r-n").textContent = n;
+    document.getElementById("r-palavra").textContent = ANOS[n][0];
+    document.getElementById("r-titulo").textContent = "“" + ANOS[n][1] + "”";
+    var c = document.getElementById("r-conta"); c.hidden = !conta; c.textContent = conta ? "A sua conta: " + conta : "";
+    document.getElementById("c-res").hidden = false;
+  }
+  var form = document.getElementById("calc-form");
+  if (form) form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var erro = document.getElementById("c-erro"), res = document.getElementById("c-res");
+    var bruto = document.getElementById("c-dia").value.trim();
+    var r = /^\d{1,2}$/.test(bruto) ? anoPessoal(parseInt(bruto, 10), parseInt(document.getElementById("c-mes").value, 10)) : null;
+    if (!r) { res.hidden = true; erro.textContent = "Confira o dia e o mês do aniversário."; erro.hidden = false; return; }
+    erro.hidden = true;
+    mostrarAno(r.n, r.conta);
+    if (res.scrollIntoView) res.scrollIntoView({ block: "nearest" });
+  });
+
   // UTMs da visita: guardadas só nesta aba (sessionStorage) e repassadas ao checkout.
   var CHAVE = "cn_utm";
   var atuais = {};
@@ -289,6 +576,27 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
     if (Object.keys(atuais).length) sessionStorage.setItem(CHAVE, JSON.stringify(atuais));
     else atuais = JSON.parse(sessionStorage.getItem(CHAVE) || sessionStorage.getItem("cn_utm_cor") || "{}");   // veio do quiz pela marca: herda a origem do quiz
   } catch (e) {}
+
+  // De onde vem o número: do quiz (utm_term=cor-N), do quiz a fazer (padrão) ou da calculadora desta página.
+  var CORES = { 1: "Vermelho", 2: "Laranja", 3: "Amarelo", 4: "Verde", 5: "Azul-celeste", 6: "Anil", 7: "Violeta", 8: "Dourado", 9: "Branco-pérola" };
+  var doQuiz = /^cor-([1-9])$/.exec(atuais.utm_term || ""), cxQuiz = document.getElementById("c-quiz");
+  if (doQuiz) {   // já fez o quiz e deixou o contato: mostra o resultado, sem pedir de novo
+    var nq = +doQuiz[1];
+    cxQuiz.hidden = true; form.hidden = true;
+    document.getElementById("t-conta").hidden = true;
+    var cm = document.querySelector(".conta .como"); if (cm) cm.hidden = true;
+    var rc = document.getElementById("r-cor"); rc.textContent = "Sua cor de 2027: " + CORES[nq]; rc.hidden = false;
+    document.getElementById("c-res").classList.add("direto");
+    mostrarAno(nq, "");
+    var ld = document.querySelector(".lead");
+    if (ld) ld.textContent = "Você já tem o seu número e a palavra do seu 2027. Agora leve o roteiro do ano inteiro: o que favorecer, o que evitar e uma linha do que fazer em cada um dos 12 meses.";
+  } else if (C.calculadora === "pagina") {
+    cxQuiz.hidden = true; form.hidden = false;
+  } else {   // leva ao quiz as utm_* desta visita
+    var qs = new URLSearchParams();
+    Object.keys(atuais).forEach(function(k){ if (k.indexOf("utm_") === 0) qs.set(k, atuais[k]); });
+    var lq = cxQuiz.querySelector("[data-quiz]"); if (qs.toString()) lq.href = "/cor/?" + qs.toString();
+  }
 
   // Contrato do Traqueamento: sck = utm_source|utm_medium|utm_campaign|utm_content (até 30, sem "_"), src = canal.
   function cnLimpo(v){ return String(v || "").trim().replace(/[|&#?=\s_]+/g, "-").slice(0, 100); }
@@ -321,7 +629,7 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
     window.fbq("init", String(C.pixelId));
     var p = { utm_campaign: atuais.utm_campaign || "", utm_content: atuais.utm_content || "", pagina: "lp" };
     window.fbq("track", "PageView", p);
-    window.fbq("track", "ViewContent", { content_ids: ["CN-PREV2027-PDF"], content_type: "product", value: 37, currency: "BRL",
+    window.fbq("track", "ViewContent", { content_ids: ["CN-PREV2027-PDF"], content_type: "product", value: PRECO, currency: "BRL",
       utm_campaign: p.utm_campaign, utm_content: p.utm_content, pagina: "lp" });
     pixelPronto = true;
   }
@@ -332,6 +640,22 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
   }
   document.getElementById("ck-sim").addEventListener("click", function(){ try { localStorage.setItem("cn_cookies_anuncios", "aceito"); } catch (e) {} document.getElementById("cookies").hidden = true; carregarPixel(); if (window.lt) window.lt.consent(true); botoes.forEach(function(b){ if (ok) b.href = linkCheckout(b.dataset.sck); }); });
   document.getElementById("ck-nao").addEventListener("click", function(){ try { localStorage.setItem("cn_cookies_anuncios", "recusado"); } catch (e) {} document.getElementById("cookies").hidden = true; if (window.lt) window.lt.consent(false); botoes.forEach(function(b){ if (ok) b.href = linkCheckout(b.dataset.sck); }); });
+
+  // WhatsApp para dúvidas (2ª porta): só com número válido; o s.js acrescenta "Cód. XXXXX" e registra Contact
+  var waNum = String(C.whatsappNumero || "").replace(/\D/g, "");
+  if (/^\d{10,15}$/.test(waNum) && !/\[/.test(String(C.whatsappNumero))) {
+    document.querySelectorAll("[data-whats]").forEach(function(w){
+      w.href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(C.whatsappTexto || "");
+      w.hidden = false;
+      w.addEventListener("click", function(){
+        var p = { pagina: "lp", botao: w.dataset.whats };
+        if (atuais.utm_term && /^cor-\d$/.test(atuais.utm_term)) p.cor = atuais.utm_term;   // veio do quiz
+        try { var wc = sessionStorage.getItem("lt_wa"); if (wc) p.wa_code = wc; } catch (e) {}   // o s.js grava antes (captura)
+        if (pixelPronto) window.fbq("trackCustom", "whatsapp_click", p);
+        if (window.lt) window.lt.track("whatsapp_click", p);   // ao Traqueamento: Custom, não duplica o Contact
+      });   // sem preventDefault: o link wa.me real precisa abrir para o Cód. ir junto
+    });
+  } else document.querySelectorAll("[data-whats]").forEach(function(w){ w.remove(); });   // sem número: o botão sai do HTML
 
   if (ok) {
     botoes.forEach(function(b){
@@ -347,6 +671,35 @@ footer .medicao{margin:16px 0 0}footer .medicao summary{cursor:pointer;font-weig
       b.addEventListener("click", function(e){ e.preventDefault(); });
     });
   }
+
+  // Barra de compra: aparece depois que o topo sai da tela.
+  var barra = document.getElementById("barra-compra"), topoEl = document.querySelector("header.topo");
+  if (barra && topoEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(function(es){ var fora = !es[0].isIntersecting; barra.hidden = !fora; document.body.classList.toggle("com-barra", fora); }).observe(topoEl);
+  }
+
+  // Medição da rolagem (mapa de abandono): que seções a visita chegou a ver e até onde rolou.
+  // Vai só ao Traqueamento próprio, sem dado pessoal. Se a ferramenta não carregar em 15 s, nada é enviado.
+  var fila = [], t0 = Date.now();
+  function medir(nome, props){ if (window.lt && window.lt.track) window.lt.track(nome, props); else if (Date.now() - t0 < 15000) fila.push([nome, props]); }
+  var esvazia = setInterval(function(){
+    if (window.lt && window.lt.track) { fila.splice(0).forEach(function(x){ window.lt.track(x[0], x[1]); }); clearInterval(esvazia); }
+    else if (Date.now() - t0 > 15000) { fila = []; clearInterval(esvazia); }
+  }, 500);
+  if ("IntersectionObserver" in window) {
+    var vistas = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if (!e.isIntersecting) return; vistas.unobserve(e.target);
+      medir("secao_vista", { pagina: "lp", secao: e.target.dataset.secao, ordem: +e.target.dataset.ordem });
+    }); }, { rootMargin: "0px 0px -35% 0px" });
+    document.querySelectorAll("[data-secao]").forEach(function(s, i){ s.dataset.ordem = i + 1; vistas.observe(s); });
+  }
+  var marcas = [25, 50, 75, 100];
+  function rolou(){
+    var alt = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight), pct = alt > 0 ? (window.scrollY + window.innerHeight) / alt * 100 : 0;
+    while (marcas.length && pct >= marcas[0] - 0.5) medir("rolagem", { pagina: "lp", pct: marcas.shift() });
+    if (!marcas.length) window.removeEventListener("scroll", rolou);
+  }
+  window.addEventListener("scroll", rolou, { passive: true });
 
   // Dados do vendedor: só aparecem quando preenchidos acima.
   var v = (C.vendedor || "").trim(), m = (C.emailSuporte || "").trim();
