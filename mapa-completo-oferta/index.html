@@ -19,16 +19,16 @@
 /* =====================================================================
    ÚNICO LUGAR PARA PREENCHER (/mapa-completo-oferta/, R$ 147, pós-compra)
    - emailSuporte: e-mail de suporte
-   - kiwifyColado: true = botões de 1 clique da Kiwify colados (id ID-KIWIFY-147).
+   - kiwifyColado: true = botões de 1 clique da Kiwify colados (id ph0ZOnJ).
      false = prévia, botões desligados e sem o script da Kiwify.
    O id da Kiwify só pode existir UMA vez na página: os botões de verdade ficam no topo
    (KIWIFY: botões 1/2); os do fim (2/2) só repassam o clique para eles.
-   A oferta de R$ 147 ainda não existe na Kiwify (18/12/2026): por isso kiwifyColado é false.
+   Oferta "Mapa Completo - Upsell (Guia)", R$ 147, checkout ph0ZOnJ (link passado pelo dono em 19/12/2026; preço conferido no checkout). O R$ 297 do link do guia é X01c0V3.
    Gerada por montar_ofertas_mapa.py: para mudar texto ou id, edite o script e rode de novo.
    ===================================================================== */
 window.CICLO_NOVE_OFERTA = {
   emailSuporte: "contato@ciclonove.com.br",
-  kiwifyColado: false,
+  kiwifyColado: true,
   whatsappNumero: "5511966248666",   // só dígitos, com DDI e DDD. Enquanto for o marcador, o botão flutuante não aparece.
   whatsappTexto: "Oi, acabei de comprar o guia Previsões 2027 do Ciclo Nove e tenho uma dúvida sobre o Mapa 2027 Completo"
 };
@@ -69,14 +69,14 @@ p{margin:0 0 1em}
 [aria-disabled="true"]{cursor:not-allowed;opacity:.8}
 /* Kiwify: o script injeta estilos !important em [data-upsell-url] e [id^=kiwify-upsell-...]. As regras por id abaixo
    vencem por especificidade e mantêm aceitar e recusar com o mesmo tamanho (58px), como aprovado. */
-#kiwify-upsell-ID-KIWIFY-147{display:grid!important;gap:14px!important;padding:0!important;margin:0!important;max-width:none!important;background:none!important;border:0!important}
-#kiwify-upsell-ID-KIWIFY-147 #kiwify-upsell-trigger-ID-KIWIFY-147,#kiwify-upsell-ID-KIWIFY-147 #kiwify-upsell-cancel-trigger-ID-KIWIFY-147{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;min-height:58px!important;height:auto!important;margin:0!important;padding:14px 24px!important;border-radius:999px!important;font:700 1.12rem/1.25 var(--sans)!important;text-align:center!important;text-decoration:none!important;text-transform:none!important;letter-spacing:normal!important;box-shadow:none!important;cursor:pointer!important}
-#kiwify-upsell-ID-KIWIFY-147 #kiwify-upsell-trigger-ID-KIWIFY-147{background:var(--ouro-claro)!important;color:var(--tinta)!important;border:0!important}
-#kiwify-upsell-ID-KIWIFY-147 #kiwify-upsell-cancel-trigger-ID-KIWIFY-147{background:transparent!important;color:var(--papel)!important;border:2px solid currentColor!important;font-size:1.08rem!important}
-#kiwify-upsell-ID-KIWIFY-147 #kiwify-upsell-trigger-ID-KIWIFY-147.kiwify-upsell-busy{opacity:.7!important;cursor:wait!important}
+#kiwify-upsell-ph0ZOnJ{display:grid!important;gap:14px!important;padding:0!important;margin:0!important;max-width:none!important;background:none!important;border:0!important}
+#kiwify-upsell-ph0ZOnJ #kiwify-upsell-trigger-ph0ZOnJ,#kiwify-upsell-ph0ZOnJ #kiwify-upsell-cancel-trigger-ph0ZOnJ{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;min-height:58px!important;height:auto!important;margin:0!important;padding:14px 24px!important;border-radius:999px!important;font:700 1.12rem/1.25 var(--sans)!important;text-align:center!important;text-decoration:none!important;text-transform:none!important;letter-spacing:normal!important;box-shadow:none!important;cursor:pointer!important}
+#kiwify-upsell-ph0ZOnJ #kiwify-upsell-trigger-ph0ZOnJ{background:var(--ouro-claro)!important;color:var(--tinta)!important;border:0!important}
+#kiwify-upsell-ph0ZOnJ #kiwify-upsell-cancel-trigger-ph0ZOnJ{background:transparent!important;color:var(--papel)!important;border:2px solid currentColor!important;font-size:1.08rem!important}
+#kiwify-upsell-ph0ZOnJ #kiwify-upsell-trigger-ph0ZOnJ.kiwify-upsell-busy{opacity:.7!important;cursor:wait!important}
 /* A Kiwify monta acima do "Sim" um seletor de parcelas (cartão); o rótulo dela vem escuro, e o fundo aqui é escuro */
-#kiwify-upsell-ID-KIWIFY-147 .kiwify-upsell-inline-label{color:var(--papel)!important;font:400 1rem/1.4 var(--sans)!important;text-align:left!important}
-#kiwify-upsell-ID-KIWIFY-147 .kiwify-upsell-inline-select{font:400 1rem/1.3 var(--sans)!important;min-height:48px!important}
+#kiwify-upsell-ph0ZOnJ .kiwify-upsell-inline-label{color:var(--papel)!important;font:400 1rem/1.4 var(--sans)!important;text-align:left!important}
+#kiwify-upsell-ph0ZOnJ .kiwify-upsell-inline-select{font:400 1rem/1.3 var(--sans)!important;min-height:48px!important}
 .aviso-previa{display:none;margin:6px 0 0;font-size:.86rem;font-weight:700}
 .previa .aviso-previa{display:block}
 .topo .aviso-previa{color:var(--ouro-claro)}
@@ -143,11 +143,11 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
     <p class="so-aqui"><strong>Este preço vale só nesta página, agora.</strong> Depois, pelo link do seu guia, o Mapa Completo custa R$ 297.</p>
     <p class="hora"><strong>Não sabe a hora em que nasceu?</strong> Pode comprar. O Mapa sai sem Ascendente e sem casas, e isso vem dito logo na abertura.</p>
     <div class="escolha">
-      <!-- KIWIFY: botões (1/2). AINDA SEM O HTML DA KIWIFY: quando a oferta existir, gerar o botão no painel e rodar o script com o id.
+      <!-- KIWIFY: botões (1/2). HTML do gerador de upsell da Kiwify (id ph0ZOnJ).
            Não repetir este bloco. data-downsell-url = para onde vai quem recusa (conferir no gerador da Kiwify). -->
-      <div id="kiwify-upsell-ID-KIWIFY-147" data-upsell-url="" data-downsell-url="https://ciclonove.com.br/mapa-numerologia-oferta/" style="--kiwify-upsell-accept-bg:#e8c48a;--kiwify-upsell-accept-color:#1f1b3a;--kiwify-upsell-decline-color:#fbf7ef">
-        <button id="kiwify-upsell-trigger-ID-KIWIFY-147" type="button" data-previa-btn>Sim, quero o meu Mapa Completo</button>
-        <div id="kiwify-upsell-cancel-trigger-ID-KIWIFY-147" role="button" tabindex="0" data-previa-btn>Não, quero apenas a minha numerologia personalizada</div>
+      <div id="kiwify-upsell-ph0ZOnJ" data-upsell-url="" data-downsell-url="https://ciclonove.com.br/mapa-numerologia-oferta/" style="--kiwify-upsell-accept-bg:#e8c48a;--kiwify-upsell-accept-color:#1f1b3a;--kiwify-upsell-decline-color:#fbf7ef">
+        <button id="kiwify-upsell-trigger-ph0ZOnJ" type="button" data-previa-btn>Sim, quero o meu Mapa Completo</button>
+        <div id="kiwify-upsell-cancel-trigger-ph0ZOnJ" role="button" tabindex="0" data-previa-btn>Não, quero apenas a minha numerologia personalizada</div>
       </div>
       <!-- /KIWIFY: botões (1/2) -->
       <p class="aviso-previa">Prévia: os botões só funcionam na página publicada, logo depois da compra do guia.</p>
@@ -250,7 +250,7 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
       b.addEventListener("click", function(e){ e.preventDefault(); }); });
   }
   // "Não" da Kiwify é uma div: Enter e Espaço também acionam (teclado)
-  var cancelar = document.getElementById("kiwify-upsell-cancel-trigger-ID-KIWIFY-147");
+  var cancelar = document.getElementById("kiwify-upsell-cancel-trigger-ph0ZOnJ");
   if (cancelar) cancelar.addEventListener("keydown", function(e){
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); cancelar.click(); } });
   // Botões do fim: levam até os botões da Kiwify no topo e repassam o clique
@@ -259,7 +259,7 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
       e.preventDefault();
       if (!C.kiwifyColado) return;
       var alvo = document.getElementById(b.getAttribute("data-kiwify-repasse") === "aceite"
-        ? "kiwify-upsell-trigger-ID-KIWIFY-147" : "kiwify-upsell-cancel-trigger-ID-KIWIFY-147");
+        ? "kiwify-upsell-trigger-ph0ZOnJ" : "kiwify-upsell-cancel-trigger-ph0ZOnJ");
       if (!alvo) return;
       alvo.scrollIntoView({ behavior: "smooth", block: "center" });
       alvo.click();
@@ -282,6 +282,7 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
   });
 })();
 </script>
-<!-- KIWIFY: o script do upsell entra aqui quando o botão de 1 clique existir (kiwifyColado: true). -->
+<!-- KIWIFY: script do upsell. A prévia local tira esta linha. -->
+<script src="https://snippets.kiwify.com/upsell-v2/upsell.min.js"></script>
 </body>
 </html>
