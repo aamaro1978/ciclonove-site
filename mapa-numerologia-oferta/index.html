@@ -145,7 +145,7 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
     <div class="escolha">
       <!-- KIWIFY: botões (1/2). HTML do gerador de upsell da Kiwify (id lLRsJ6a).
            Não repetir este bloco. data-downsell-url = para onde vai quem recusa (conferir no gerador da Kiwify). -->
-      <div id="kiwify-upsell-lLRsJ6a" data-upsell-url="" data-downsell-url="" style="--kiwify-upsell-accept-bg:#e8c48a;--kiwify-upsell-accept-color:#1f1b3a;--kiwify-upsell-decline-color:#fbf7ef">
+      <div id="kiwify-upsell-lLRsJ6a" data-upsell-url="https://ciclonove.com.br/obrigado-mapa-numerologia/" data-downsell-url="https://ciclonove.com.br/obrigado/" style="--kiwify-upsell-accept-bg:#e8c48a;--kiwify-upsell-accept-color:#1f1b3a;--kiwify-upsell-decline-color:#fbf7ef">
         <button id="kiwify-upsell-trigger-lLRsJ6a" type="button" data-previa-btn>Sim, quero o meu Mapa de Numerologia</button>
         <div id="kiwify-upsell-cancel-trigger-lLRsJ6a" role="button" tabindex="0" data-previa-btn>Não, quero ficar só com o meu guia</div>
       </div>
@@ -260,6 +260,17 @@ section.claro + section.claro{border-top:1px solid var(--linha)}
   if (v) document.querySelectorAll('[data-campo="vendedor"]').forEach(function(el){ el.textContent = v; });
   if (m) document.querySelectorAll('[data-campo="emailSuporte"]').forEach(function(el){
     el.textContent = ""; var a = document.createElement("a"); a.href = "mailto:" + m; a.textContent = m; el.appendChild(a); });
+})();
+</script>
+<script>
+(function(){
+  var C = window.CICLO_NOVE_OFERTA || {};
+  if (C.kiwifyColado) return;
+  var destino = "https://ciclonove.com.br/obrigado/";
+  document.querySelectorAll('[id^="kiwify-upsell-cancel-trigger-"],[data-kiwify-repasse="recusa"]').forEach(function(b){
+    b.removeAttribute("aria-disabled");
+    b.addEventListener("click", function(){ window.location.href = destino; });
+  });
 })();
 </script>
 <!-- KIWIFY: script do upsell. A prévia local tira esta linha. -->
