@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ciclo Nove · Guia 2027</title>
+<link rel="icon" href="/assets/favicon.svg">
+<noscript><meta http-equiv="refresh" content="0;url=https://pay.kiwify.com.br/usG1gCv?split=1&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=cn-prev2027&amp;utm_content=bio&amp;sck=instagram%7Cbio%7Ccn-prev2027%7Cbio&amp;src=instagram&amp;s2=link-curto&amp;s3=guia"></noscript>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f7f3ea;color:#2a2440;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+a{color:#2a2440;font-weight:700}
+</style>
+<!-- Link curto do checkout do Guia (bio do Instagram e outros). Repassa utm_*, sck, src, s2 e s3; sem nenhum parâmetro, usa a origem da bio. -->
+<script async src="https://rastreio.singullargroup.com/api/publico/coleta/s.js" data-ws="efb99e04-b07d-43ff-8273-e6aee9530ec1" data-consent-key="cn_cookies_anuncios" data-checkout-hosts="pay.kiwify.com.br" onload="window.cnGuiaIr&&window.cnGuiaIr()" onerror="window.cnGuiaIr&&window.cnGuiaIr()"></script>
+</head>
+<body>
+<p><a id="ir" href="https://pay.kiwify.com.br/usG1gCv?split=1&amp;utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=cn-prev2027&amp;utm_content=bio&amp;sck=instagram%7Cbio%7Ccn-prev2027%7Cbio&amp;src=instagram&amp;s2=link-curto&amp;s3=guia">Abrir o pagamento do Guia 2027</a></p>
+<script>
+(function(){
+  var CHECKOUT = "https://pay.kiwify.com.br/usG1gCv?split=1";
+  var PADRAO = { utm_source: "instagram", utm_medium: "bio", utm_campaign: "cn-prev2027", utm_content: "bio" };   // dono, 21/12: link da bio
+  function limpo(v){ return String(v || "").trim().replace(/[|&#?=\s_]+/g, "-").slice(0, 100); }
+  var u = new URL(CHECKOUT), utm = {}, extra = {};
+  new URLSearchParams(location.search).forEach(function(v, k){
+    v = String(v || "").trim(); if (!v) return;
+    if (/^utm_[a-z_]+$/.test(k)) utm[k] = v.slice(0, 200);
+    else if (k === "sck" || k === "src" || k === "s2" || k === "s3") extra[k] = v.slice(0, 100);
+  });
+  if (!Object.keys(utm).length && !Object.keys(extra).length) utm = PADRAO;
+  Object.keys(utm).forEach(function(k){ u.searchParams.set(k, utm[k]); });
+  if (!extra.sck && utm.utm_source) {   // mesmo contrato da página principal: origem|meio|campanha|conteúdo, até 30
+    var p = [utm.utm_source, utm.utm_medium, utm.utm_campaign, utm.utm_content].map(limpo);
+    while (p.length > 1 && !p[p.length - 1]) p.pop(); while (p.length > 1 && p.join("|").length > 30) p.pop();
+    extra.sck = p.join("|").slice(0, 30);
+  }
+  if (!extra.src && utm.utm_source) extra.src = limpo(utm.utm_source).slice(0, 30);
+  if (!extra.s2) extra.s2 = "link-curto";
+  if (!extra.s3) extra.s3 = "guia";
+  ["sck", "src", "s2", "s3"].forEach(function(k){ if (extra[k]) u.searchParams.set(k, extra[k]); });
+  var a = document.getElementById("ir");
+  a.href = u.toString();
+  var foi = false;
+  function ir(){
+    if (foi) return; foi = true;
+    // O clique passa pelo s.js: ele grava o início do pagamento e põe o código da visita (xcod) no link.
+    if (window.lt && window.lt.__v) { try { a.click(); return; } catch (e) {} }
+    location.replace(a.href);
+  }
+  window.cnGuiaIr = function(){ setTimeout(ir, 150); };
+  if (window.lt && window.lt.__v) window.cnGuiaIr();
+  setTimeout(ir, 900);   // nunca espera mais que ~1 s pelo rastreio
+})();
+</script>
+</body>
+</html>
